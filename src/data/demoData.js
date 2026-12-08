@@ -93,12 +93,12 @@ export function buildDemoData() {
     { id: 'gD', name: 'Group D', setId: 'ts4', members: participants.slice(15, 20) },
   ];
   const rooms = [
-    { id: 'r1', name: 'Drilling rig & wells', presenter: 'Chinedu E.', rag: 'R', summary: 'Rig mobilisation and long-lead well materials are the critical path for Q2 spud.', open: false },
-    { id: 'r2', name: 'Workover', presenter: 'Halima S.', rag: 'A', summary: 'Barge secured in principle; crew competence and certification checks outstanding.', open: false },
-    { id: 'r3', name: 'Subsurface maturation', presenter: 'Olumide T.', rag: 'A', summary: 'Two of five candidates need updated static models before well proposals.', open: false },
-    { id: 'r4', name: 'Topsides readiness & flowlines', presenter: 'Ngozi C.', rag: 'R', summary: 'Flowline replacement scope not fully defined; tie-in windows depend on shutdown plan.', open: false },
-    { id: 'r5', name: 'Design engineering', presenter: 'Segun D.', rag: 'G', summary: 'Design basis frozen for priority scopes; reviews scheduled with operations.', open: false },
-    { id: 'r6', name: 'Marine vessels', presenter: 'Kelechi I.', rag: 'A', summary: 'Vessel pool tight in H1; contract extensions under negotiation.', open: false },
+    { id: 'r1', name: 'Drilling rig & wells', presenter: 'Chinedu E.', summary: 'Rig mobilisation and long-lead well materials are the critical path for Q2 spud.', open: false },
+    { id: 'r2', name: 'Workover', presenter: 'Halima S.', summary: 'Barge secured in principle; crew competence and certification checks outstanding.', open: false },
+    { id: 'r3', name: 'Subsurface maturation', presenter: 'Olumide T.', summary: 'Two of five candidates need updated static models before well proposals.', open: false },
+    { id: 'r4', name: 'Topsides readiness & flowlines', presenter: 'Ngozi C.', summary: 'Flowline replacement scope not fully defined; tie-in windows depend on shutdown plan.', open: false },
+    { id: 'r5', name: 'Design engineering', presenter: 'Segun D.', summary: 'Design basis frozen for priority scopes; reviews scheduled with operations.', open: false },
+    { id: 'r6', name: 'Marine vessels', presenter: 'Kelechi I.', summary: 'Vessel pool tight in H1; contract extensions under negotiation.', open: false },
   ];
 
   const rnd = seededRandom(2026);
@@ -179,7 +179,6 @@ export function buildDemoData() {
       agenda: { day1: clone(day1), day2: clone(day2) },
       agendaDraft: { day1, day2 },
       agendaPublishedAt: null,
-      nowHighlight: { day1: true, day2: true },
       participants,
       pins,
       adminPin: ADMIN_PIN,

@@ -69,11 +69,6 @@ export function isVague(text) {
   return (VAGUE_PHRASES.some((p) => t.includes(p)) && words < 14) || words < 4;
 }
 
-export function nowMinutes() {
-  const d = new Date();
-  return d.getHours() * 60 + d.getMinutes();
-}
-
 export function joinList(a) {
   return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 }

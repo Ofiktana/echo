@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Box, Button, Flex, Grid, Heading, Text } from '@chakra-ui/react';
 import { useApp } from '../context/AppContext';
-import { NoteWall, Postcard, RagPill } from './ui';
+import { NoteWall, Postcard } from './ui';
 import { ResultsBody, resultsMeta } from './ResultsView';
 
 export default function Projector() {
@@ -64,10 +64,7 @@ export default function Projector() {
       const notes = data.notes.filter((n) => n.roomId === room.id).slice().sort((a, b) => b.ts - a.ts);
       body = (
         <Box>
-          <Flex gap={3} align="center" mb={3} wrap="wrap">
-            <RagPill rag={room.rag} />
-            <Text>{room.summary}</Text>
-          </Flex>
+          <Text mb={3}>{room.summary}</Text>
           <NoteWall id={`proj-${room.id}`} notes={notes} empty="No notes yet." min="260px" />
         </Box>
       );

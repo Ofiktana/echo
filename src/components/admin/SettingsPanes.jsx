@@ -112,12 +112,6 @@ export function AgendaPane() {
     <Pane slug="agenda" accordion help={'Edit the draft below – participants see nothing until you click "Publish & notify".'}>
       {['day1', 'day2'].map((day) => (
         <RememberAccordion key={day} id={`ag-${day}`} title={day === 'day1' ? 'Day 1 agenda' : 'Day 2 agenda'}>
-          <SwitchRow
-            id={`hl-${day}`}
-            label="“Happening now / Up next” highlight"
-            isChecked={!!cfg.nowHighlight[day]}
-            onChange={change(`nowHighlight.${day}`)}
-          />
           {(cfg.agendaDraft[day] || []).map((it, i) => (
             <Grid key={it.id || i} templateColumns={{ base: '110px 1fr', md: '120px 1fr 180px auto' }} gap={2} alignItems="end" border="1px solid" borderColor="brand.line" borderRadius="10px" p={2.5} mb={2} bg="white">
               <FormControl>
@@ -534,10 +528,6 @@ export function RoomsPane() {
             </FormControl>
           </Grid>
           <FormControl>
-            <FormLabel htmlFor={`rm-${i}-r`}>Status (R/A/G)</FormLabel>
-            <RagSelect id={`rm-${i}-r`} path={`rooms.${i}.rag`} />
-          </FormControl>
-          <FormControl>
             <FormLabel htmlFor={`rm-${i}-s`}>Readiness summary</FormLabel>
             <Textarea id={`rm-${i}-s`} rows={2} maxLength={300} value={value(`rooms.${i}.summary`)} onChange={change(`rooms.${i}.summary`)} />
           </FormControl>
@@ -555,7 +545,7 @@ export function RoomsPane() {
       ))}
       <Button onClick={() => {
         const id = uid('r');
-        setCfg((c) => c.rooms.push({ id, name: 'New room', presenter: '', rag: 'A', summary: '', open: false }));
+        setCfg((c) => c.rooms.push({ id, name: 'New room', presenter: '', summary: '', open: false }));
         rememberOpen([`room-${id}`]);
         toast('Room added');
       }}

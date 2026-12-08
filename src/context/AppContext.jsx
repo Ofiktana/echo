@@ -33,7 +33,6 @@ export function AppProvider({ children }) {
   const [db, setDb] = useState(loadInitialDb);
   const [session, setSession] = useState(readSession);
   const [ui, setUi] = useState(initialUi);
-  const [tick, setTick] = useState(0);
   const [dialog, setDialog] = useState(null);
   const confirmRef = useRef(null);
   const cancelRef = useRef(null);
@@ -110,7 +109,6 @@ export function AppProvider({ children }) {
       if (nextDb) {
         setDb((prev) => (JSON.stringify(prev) === JSON.stringify(nextDb) ? prev : nextDb));
       }
-      setTick((t) => t + 1);
     }, 60000);
     return () => clearInterval(id);
   }, []);
@@ -232,7 +230,6 @@ export function AppProvider({ children }) {
     session,
     user,
     ui,
-    tick,
     me,
     isAdmin: !!session.isAdmin,
     toast,
@@ -256,7 +253,7 @@ export function AppProvider({ children }) {
     expandSections,
     collapseSections,
   }), [
-    db, session, user, ui, tick, me, toast, confirm, patchUi, setCfg, addItem, updateItem, updateUser,
+    db, session, user, ui, me, toast, confirm, patchUi, setCfg, addItem, updateItem, updateUser,
     resetDemo, setPin, hasPin, checkPin, checkAdminPin, signIn, signOut, isSectionOpen, setSectionOpen,
     rememberOpen, registerSection, expandSections, collapseSections,
   ]);

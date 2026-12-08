@@ -2,9 +2,9 @@ import { useLocation } from 'react-router-dom';
 import { Box, Flex, Grid, Heading, Text } from '@chakra-ui/react';
 import { LuProjector } from 'react-icons/lu';
 import { Button } from '@chakra-ui/react';
-import { CLOUD_COLORS, DAY1_SUBS, NOTE_TYPES, RAG } from '../data/constants';
+import { CLOUD_COLORS, DAY1_SUBS, NOTE_TYPES } from '../data/constants';
 import { useApp } from '../context/AppContext';
-import { fmtDate, fmtTs, ragSym, themeSetOf } from '../utils/helpers';
+import { fmtDate, fmtTs, themeSetOf } from '../utils/helpers';
 import { allActions, b1Stats, wordFreq } from '../utils/stats';
 import { B2Post } from './Breakout2';
 import {
@@ -311,7 +311,7 @@ function ResultsDay2() {
   const typeLabel = (n) => (NOTE_TYPES.find((x) => x.id === n.type) || NOTE_TYPES[0]).label;
   const sumRows = rooms.map((r) => {
     const ns = notes.filter((n) => n.roomId === r.id);
-    const row = { id: r.id, name: r.name, presenter: r.presenter, status: RAG[r.rag] || r.rag, total: ns.length };
+    const row = { id: r.id, name: r.name, presenter: r.presenter, total: ns.length };
     NOTE_TYPES.forEach((t) => { row[t.id] = ns.filter((n) => n.type === t.id).length; });
     return row;
   });
@@ -346,7 +346,6 @@ function ResultsDay2() {
                   columns={[
                     { key: 'name', label: 'Room', get: (r) => r.name },
                     { key: 'presenter', label: 'Presenter', filter: true, get: (r) => r.presenter },
-                    { key: 'status', label: 'Status', filter: true, get: (r) => r.status },
                     ...NOTE_TYPES.map((t) => ({ key: t.id, label: t.label, type: 'num', get: (r) => String(r[t.id]), sort: (r) => r[t.id] })),
                     { key: 'total', label: 'Total', type: 'num', get: (r) => String(r.total), sort: (r) => r.total },
                   ]}
@@ -376,14 +375,13 @@ function ResultsDay2() {
           return {
             key: r.id,
             label: r.name,
-            sym: `${ragSym(r.rag)}${r.open ? '' : '🔒'}`,
-            rag: r.rag,
+            sym: r.open ? '' : '🔒',
             count: ns.length,
-            sr: RAG[r.rag] || '',
+            sr: r.open ? 'open' : 'locked',
             panel: (
-              <Panel borderLeft="6px solid" borderLeftColor={r.rag === 'R' ? 'brand.red' : r.rag === 'A' ? 'brand.amber' : 'brand.green'}>
+              <Panel borderLeft="6px solid" borderLeftColor="brand.green">
                 <Flex justify="space-between" gap={2} wrap="wrap" mb={2}>
-                  <Heading as="h3" size="sm">{r.name} <RagPill rag={r.rag} /></Heading>
+                  <Heading as="h3" size="sm">{r.name}</Heading>
                 </Flex>
                 <Text fontSize="sm" color="brand.muted" mb={2}>Presenter: <Text as="b" color="brand.ink">{r.presenter}</Text></Text>
                 <Text mb={3}>{r.summary}</Text>

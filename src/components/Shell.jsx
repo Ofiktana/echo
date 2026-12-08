@@ -107,25 +107,28 @@ function MainNav({ desktop = false }) {
         <MenuButton
           as={Button}
           variant="ghost"
-          flex={desktop ? '0 0 auto' : 1}
+          flex="0 0 auto"
+          flexShrink={0}
           minH={desktop ? '48px' : '68px'}
           h="auto"
           borderRadius="10px"
           color={onDay1 ? 'brand.greenD' : 'brand.muted'}
           fontWeight={onDay1 ? 700 : 600}
           bg={onDay1 && desktop ? 'brand.greenL' : 'transparent'}
-          flexDirection={desktop ? 'row' : 'column'}
-          gap={desktop ? 1.5 : 0}
+          flexDirection="row"
+          whiteSpace="nowrap"
+          gap={desktop ? 1.5 : 1}
           fontSize={desktop ? 'md' : 'xs'}
-          px={desktop ? 3.5 : 1}
+          px={desktop ? 3.5 : 2}
           aria-current={onDay1 ? 'page' : undefined}
           position="relative"
+          sx={{ '& > span': { display: 'inline-flex', alignItems: 'center', flexDirection: 'row', whiteSpace: 'nowrap', gap: '6px' } }}
           _before={!desktop && onDay1 ? {
             content: '""', position: 'absolute', top: 0, left: '18%', right: '18%', h: '3px', borderRadius: '0 0 3px 3px', bg: 'brand.green',
           } : undefined}
         >
-          <Box fontSize={desktop ? 'md' : 'lg'} aria-hidden="true"><LuClipboardList /></Box>
-          <Box as="span">
+          <Box fontSize={desktop ? 'md' : 'lg'} aria-hidden="true" flexShrink={0}><LuClipboardList /></Box>
+          <Box as="span" whiteSpace="nowrap">
             Day 1
             {day1Locked ? <Box as="span" aria-hidden="true"> 🔒</Box> : null}
             {day1Locked ? <VisuallyHidden> (locked)</VisuallyHidden> : null}

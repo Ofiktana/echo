@@ -1,26 +1,13 @@
-import { useMemo } from 'react';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { CAT_STYLES } from '../data/constants';
 import { useApp } from '../context/AppContext';
-import { catKey, fmtTs, nowMinutes, sortAgenda, toMin } from '../utils/helpers';
+import { catKey, fmtTs, sortAgenda } from '../utils/helpers';
 import { CatPill, PageTitle } from './ui';
 
 export default function AgendaView() {
-  const { cfg, ui, patchUi, tick } = useApp();
+  const { cfg, ui, patchUi } = useApp();
   const day = ui.agendaDay === 'day2' ? 'day2' : 'day1';
   const items = sortAgenda(cfg.agenda[day] || []);
-  const minutes = useMemo(() => nowMinutes(), [tick]);
-
-  let nowIdx = -1;
-  let nextIdx = -1;
-  if (cfg.nowHighlight[day]) {
-    items.forEach((it, i) => {
-      const s = toMin(it.time);
-      const e = i < items.length - 1 ? toMin(items[i + 1].time) : s + 30;
-      if (s != null && minutes >= s && minutes < e) nowIdx = i;
-    });
-    nextIdx = items.findIndex((it) => toMin(it.time) > minutes);
-  }
 
   function setDay(next) {
     patchUi({ agendaDay: next });
@@ -65,16 +52,14 @@ export default function AgendaView() {
         })}
       </Flex>
       <Box as="ol" id="agenda-list" role="tabpanel" aria-labelledby={`tab-${day}`} listStyleType="none" m={0} p={0} display="grid" gap={2.5}>
-        {items.length ? items.map((it, i) => {
+        {items.length ? items.map((it) => {
           const key = catKey(it.cat);
           const style = CAT_STYLES[key] || { border: '#D5DBE2' };
-          const now = i === nowIdx;
-          const next = i === nextIdx;
           return (
             <Flex
               as="li"
               key={it.id || `${it.time}-${it.title}`}
-              bg={now ? '#F5FBF8' : 'white'}
+              bg="white"
               border="1px solid"
               borderColor="brand.line"
               borderLeft="6px solid"
@@ -83,16 +68,10 @@ export default function AgendaView() {
               p={3.5}
               gap={3}
               align="flex-start"
-              boxShadow={now ? '0 0 0 3px #008A45' : next ? '0 0 0 2px #234A99' : 'none'}
-              aria-current={now ? 'time' : undefined}
             >
               <Text fontWeight="800" fontVariantNumeric="tabular-nums" minW="64px">{it.time}</Text>
               <Box>
-                <Text fontWeight="600" mb={1}>
-                  {it.title}
-                  {now ? <Box as="span" ml={2} fontSize="xs" fontWeight="800" bg="brand.green" color="white" px={2} py="2px" borderRadius="full" verticalAlign="middle">Happening now</Box> : null}
-                  {next ? <Box as="span" ml={2} fontSize="xs" fontWeight="800" bg="brand.blue" color="white" px={2} py="2px" borderRadius="full" verticalAlign="middle">Up next</Box> : null}
-                </Text>
+                <Text fontWeight="600" mb={1}>{it.title}</Text>
                 <CatPill cat={it.cat} />
               </Box>
             </Flex>

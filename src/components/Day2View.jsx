@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Box, Button, Flex, Heading, Text, Textarea } from '@chakra-ui/react';
 import { LuProjector } from 'react-icons/lu';
-import { NOTE_STYLES, NOTE_TYPES, RAG } from '../data/constants';
+import { NOTE_STYLES, NOTE_TYPES } from '../data/constants';
 import { useApp } from '../context/AppContext';
-import { ragSym, uid } from '../utils/helpers';
-import { ErrBox, LockedCard, Muted, NoteWall, PageTitle, Panel, PreviewNote, RagPill, SectionTabs, useErrorScroll } from './ui';
+import { uid } from '../utils/helpers';
+import { ErrBox, LockedCard, Muted, NoteWall, PageTitle, Panel, PreviewNote, SectionTabs, useErrorScroll } from './ui';
 
 function RoomPanel({ room }) {
   const { data, ui, patchUi, me, isAdmin, addItem, toast } = useApp();
@@ -33,15 +33,12 @@ function RoomPanel({ room }) {
   }
 
   return (
-    <Panel borderLeft="6px solid" borderLeftColor={room.rag === 'R' ? 'brand.red' : room.rag === 'A' ? 'brand.amber' : room.rag === 'G' ? 'brand.green' : 'brand.line'}>
+    <Panel borderLeft="6px solid" borderLeftColor="brand.green">
       <Flex justify="space-between" align="flex-start" gap={3} wrap="wrap" mb={2}>
         <Heading as="h2" id={`room-${room.id}`} size="md">{room.name}</Heading>
-        <Flex gap={2} align="center">
-          <RagPill rag={room.rag} />
-          <Box as="span" borderRadius="full" px={2.5} py="3px" fontSize="xs" fontWeight="800" bg={room.open ? 'brand.greenL' : '#E6EAEE'} color={room.open ? 'brand.greenD' : 'brand.muted'}>
-            {room.open ? '● Open' : '🔒 Locked'}
-          </Box>
-        </Flex>
+        <Box as="span" borderRadius="full" px={2.5} py="3px" fontSize="xs" fontWeight="800" bg={room.open ? 'brand.greenL' : '#E6EAEE'} color={room.open ? 'brand.greenD' : 'brand.muted'}>
+          {room.open ? '● Open' : '🔒 Locked'}
+        </Box>
       </Flex>
       <Text fontSize="sm" color="brand.muted" mb={2}>Presenter: <Text as="b" color="brand.ink">{room.presenter}</Text></Text>
       <Text mb={3}>{room.summary}</Text>
@@ -101,10 +98,9 @@ export default function Day2View() {
           return {
             key: r.id,
             label: r.name,
-            sym: `${ragSym(r.rag)}${r.open ? '' : '🔒'}`,
-            rag: r.rag,
+            sym: r.open ? '' : '🔒',
             count: notes.length,
-            sr: `${RAG[r.rag] || ''}, ${r.open ? 'open' : 'locked'}`,
+            sr: r.open ? 'open' : 'locked',
             panel: <RoomPanel room={r} />,
           };
         })}
