@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#008A45">
+<title>Echo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20role%3D%22img%22%20aria-label%3D%22Echo%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22eg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300A355%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23006B35%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22url%28%23eg%29%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M18.79%2017.11A9%209%200%200%201%2018.79%2030.89%22/%3E%3Cpath%20d%3D%22M23.28%2011.74A16%2016%200%200%201%2023.28%2036.26%22%20stroke-opacity%3D%22.7%22/%3E%3Cpath%20d%3D%22M27.78%206.38A23%2023%200%200%201%2027.78%2041.62%22%20stroke-opacity%3D%22.4%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2224%22%20r%3D%224.2%22%20fill%3D%22%23F05A28%22/%3E%3C/svg%3E">
+<style>
+/* =====================================================================
+   STYLES
+   ===================================================================== */
+:root{
+  --green:#008A45; --green-d:#006B35; --green-l:#E3F4EA;
+  --orange:#F05A28; --orange-l:#FDE6DD;
+  --blue:#234A99; --blue-l:#E2E9F6;
+  --red:#ED1C24; --red-d:#B3121A; --red-l:#FCE1E2;
+  --amber:#FFB719; --amber-l:#FFF2D1;
+  --teal:#50B7B2; --teal-l:#DDF1F0;
+  --ink:#1B2430; --muted:#4F5B69; --line:#D5DBE2; --bg:#F3F5F7; --card:#fff;
+  --radius:14px; --tabh:68px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;font-size:16px;
+  padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+body.no-tabs{padding-bottom:0}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5rem}
+h1{font-size:1.5rem} h2{font-size:1.25rem} h3{font-size:1.08rem} h4{font-size:1rem}
+p{margin:.25rem 0 .75rem}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:12px;z-index:200}
+.skip:focus{left:8px}
+.muted{color:var(--muted)} .small{font-size:.875rem}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.row.end{justify-content:flex-end}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.grid.two{grid-template-columns:1fr 1fr}}
+.stack>*+*{margin-top:14px}
+
+/* Header + main navigation */
+.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--green-d);white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:.9rem;min-width:0}
+.who .name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.avatar{min-width:36px;height:36px;border-radius:999px;background:var(--green-d);color:#fff;display:inline-grid;place-items:center;font-weight:800;font-size:.85rem;padding:0 8px}
+.avatar.admin{background:var(--blue);padding:0 14px;letter-spacing:.02em}
+@media(max-width:520px){.brand .bt{display:none}.who .name{display:none}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1 1 0;min-width:0;min-height:var(--tabh);border:0;background:none;color:var(--muted);font:inherit;font-size:.78rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 6px;position:relative;text-decoration:none;width:100%}
+.tab .ic{font-size:1.25rem;line-height:1}
+.tab[aria-current="page"]{color:var(--green-d);font-weight:700}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:0;left:18%;right:18%;height:3px;border-radius:0 0 3px 3px;background:var(--green)}
+.tab .caret{font-size:.7rem}
+.navdd{position:relative;flex:1 1 0;display:flex;min-width:0}
+.menu{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:100%;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px;min-width:220px;z-index:60}
+.navdd.open .menu{display:block}
+.menu a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu a:hover,.menu a:focus{background:var(--green-l)}
+.menu a[aria-current="page"]{color:var(--green-d);background:var(--green-l)}
+@media(min-width:900px){
+  body{padding-bottom:0}
+  .tabs{position:static;border:0;background:none;padding:0;flex:0 1 auto}
+  .navdd{flex:0 0 auto}
+  .tab{flex:0 0 auto;width:auto;flex-direction:row;min-height:48px;font-size:.95rem;border-radius:10px;padding:0 14px;gap:6px}
+  .tab .ic{font-size:1rem}
+  .tab[aria-current="page"]{background:var(--green-l)}
+  .tab[aria-current="page"]::before{display:none}
+  .menu{top:100%;bottom:auto;left:0;transform:none}
+}
+@media(hover:hover) and (min-width:900px){.navdd:hover .menu{display:block}}
+
+/* Sub-navigation (links) and segmented tabs (in-page toggles) */
+.subnav{display:flex;gap:6px;background:#E6EAEE;padding:4px;border-radius:12px;margin-bottom:14px;overflow-x:auto;scrollbar-width:thin}
+.subnav a{flex:1 0 auto;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;font-weight:600;color:var(--muted);text-decoration:none;padding:0 14px;white-space:nowrap}
+@media(max-width:480px){.subnav a{padding:0 10px;font-size:.92rem}}
+.subnav a[aria-current="page"]{background:#fff;color:var(--green-d);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.subtabs{display:flex;gap:6px;background:#E6EAEE;padding:4px;border-radius:12px;margin-bottom:14px;flex-wrap:wrap}
+.subtabs button{flex:1 1 auto;min-height:48px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;padding:0 12px}
+.subtabs button[aria-selected="true"]{background:#fff;color:var(--green-d);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.maintabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:14px}
+.maintabs a{min-height:52px;display:flex;align-items:center;gap:8px;padding:0 18px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-2px}
+.maintabs a[aria-current="page"]{color:var(--green-d);border-bottom-color:var(--green)}
+.crumb{font-size:.9rem;color:var(--muted);margin:-4px 0 10px}
+
+/* Cards, buttons, forms */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.card.pad-lg{padding:22px}
+.card-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:8px}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:#9aa6b2}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-d)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{background:#fff;border-color:var(--red-d);color:var(--red-d)}
+.btn.danger.solid{background:var(--red-d);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.sm{padding:0 12px;font-size:.9rem}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.icon-btn{min-width:48px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;color:var(--ink)}
+.linklike{background:none;border:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer;min-height:48px;padding:0 8px}
+label,.lbl{display:block;font-weight:600;margin:0 0 6px;font-size:.95rem}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 0}
+input[type=text],input[type=password],input[type=date],input[type=time],input:not([type]),select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #AEB8C3;border-radius:10px;font:inherit;color:var(--ink);background:#fff}
+input.pin{letter-spacing:.4em;font-size:1.2rem;font-variant-numeric:tabular-nums;max-width:180px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.field{margin-bottom:14px}
+.err{color:var(--red-d);font-weight:600;font-size:.92rem}
+.err:empty{display:none}
+.errbox{background:var(--red-l);border:1px solid var(--red-d);color:#7a0b10;border-radius:10px;padding:10px 12px;margin:10px 0}
+.errbox:empty{display:none}
+.nudge{background:var(--amber-l);border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:.9rem;margin-top:6px}
+.nudge:empty{display:none}
+.callout{background:var(--green-l);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.92rem}
+fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+
+/* Chips, segmented toggles, switches */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;margin:0}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid #AEB8C3;background:#fff;cursor:pointer;font-weight:500;user-select:none}
+.chip input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.chip input:checked+span::before{content:"✓";font-weight:700;margin-right:6px}
+.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.chip input:disabled+span{opacity:.45;cursor:not-allowed}
+.pattern{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pattern:last-child{border-bottom:0}
+.pattern .ptxt{flex:1 1 240px;font-weight:500}
+.seg{display:inline-flex;border:1.5px solid #AEB8C3;border-radius:12px;overflow:hidden;flex:0 0 auto}
+.seg label{margin:0;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:48px;padding:0 14px;cursor:pointer;font-weight:600;background:#fff}
+.seg label+label span{border-left:1.5px solid #AEB8C3}
+.seg input:checked+span.yes{background:var(--green);color:#fff}
+.seg input:checked+span.no{background:var(--blue);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--orange);outline-offset:-4px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;margin:0;font-weight:600}
+.switch:last-child{border-bottom:0}
+.switch input{appearance:none;-webkit-appearance:none;width:56px;height:32px;border-radius:999px;background:#8C97A3;position:relative;cursor:pointer;flex:0 0 auto;margin:8px 0;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.switch input:checked{background:var(--green)}
+.switch input:checked::after{left:28px}
+.switch .st{font-weight:500;color:var(--muted);font-size:.85rem}
+
+/* Status chips */
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.rag-R{background:var(--red-d);color:#fff}
+.rag-A{background:var(--amber);color:#1b1b1b}
+.rag-G{background:var(--green);color:#fff}
+.cat{border:1.5px solid}
+.cat-Plenary{background:var(--blue-l);color:var(--blue);border-color:var(--blue)}
+.cat-Breakout{background:var(--green-l);color:var(--green-d);border-color:var(--green)}
+.cat-StretchBreak{background:var(--teal-l);color:#145a57;border-color:var(--teal)}
+.cat-CaseStudy{background:var(--orange-l);color:#8f2c09;border-color:var(--orange)}
+.cat-Activity{background:var(--amber-l);color:#6b4a00;border-color:var(--amber)}
+.cat-Lunch{background:var(--red-l);color:var(--red-d);border-color:var(--red)}
+
+/* Banners */
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+.banner .msg{flex:1 1 260px;font-weight:600}
+.banner.info{background:var(--blue-l);color:#14306b}
+.banner.ok{background:var(--green-l);color:#064d27}
+
+/* Agenda */
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ag{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:12px 14px}
+.ag .t{font-weight:800;font-variant-numeric:tabular-nums}
+.ag .title{font-weight:600;margin-bottom:4px}
+.ag.c-Plenary{border-left-color:var(--blue)} .ag.c-Breakout{border-left-color:var(--green)} .ag.c-StretchBreak{border-left-color:var(--teal)}
+.ag.c-CaseStudy{border-left-color:var(--orange)} .ag.c-Activity{border-left-color:var(--amber)} .ag.c-Lunch{border-left-color:var(--red)}
+.ag.now{box-shadow:0 0 0 3px var(--green);background:#F5FBF8}
+.ag.next{box-shadow:0 0 0 2px var(--blue)}
+.flag{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.flag.now{background:var(--green);color:#fff} .flag.next{background:var(--blue);color:#fff}
+
+/* Locked */
+.locked{text-align:center;padding:40px 20px}
+.locked .big{font-size:3rem}
+.preview-note{background:var(--amber-l);border:1px dashed #b07d00;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-weight:600}
+
+/* Wizard */
+.progress{height:10px;background:#E1E6EB;border-radius:999px;overflow:hidden}
+.progress>div{height:100%;background:var(--green);transition:width .25s}
+.dots{display:flex;gap:8px;list-style:none;padding:0;margin:10px 0 0;justify-content:center}
+.dots li{width:14px;height:14px;border-radius:50%;background:#C6CED6;border:2px solid transparent}
+.dots li.done{background:var(--green)}
+.dots li.cur{border-color:var(--blue);background:#fff}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:.95rem}
+.facts dt{font-weight:700;color:var(--muted)} .facts dd{margin:0}
+.counter{font-size:.9rem;font-weight:600;color:var(--muted);margin-bottom:8px}
+.counter.ok{color:var(--green-d)}
+.wizard-nav{position:sticky;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);padding:14px 0 6px;display:flex;gap:10px}
+.wizard-nav .btn{flex:1}
+@media(min-width:900px){.wizard-nav{bottom:0}}
+.thanks{text-align:center;padding:36px 20px}
+.thanks .big{font-size:3.2rem}
+
+/* Breakout 2 */
+.theme-card{border-top:6px solid var(--green)}
+.briefing{display:flex;gap:10px;align-items:flex-start;background:#F7F9FB;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 14px}
+.action-row{display:grid;grid-template-columns:1fr;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:#FAFBFC}
+@media(min-width:700px){.action-row{grid-template-columns:2fr 1.2fr 1fr auto;align-items:end}}
+.action-row .field{margin:0}
+.post{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.post+.post{margin-top:10px}
+.post .meta{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.post dl{margin:0} .post dt{font-weight:700;font-size:.85rem;color:var(--muted);margin-top:6px} .post dd{margin:0;white-space:pre-wrap}
+.acts{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+.acts th,.acts td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.members{display:flex;flex-wrap:wrap;gap:6px}
+.members span{background:var(--blue-l);color:var(--blue);border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:600}
+
+/* Postcards */
+.postcard{background:#FFFDF7;border:1px solid #E8DDC4;border-radius:6px;padding:20px;position:relative;box-shadow:0 2px 6px rgba(80,60,20,.08);
+  background-image:repeating-linear-gradient(transparent 0 31px,#EFE6D2 31px 32px)}
+.postcard::after{content:"2027";position:absolute;top:14px;right:14px;width:56px;height:64px;border:2px dashed var(--orange);border-radius:4px;display:grid;place-items:center;font-weight:800;color:#8f2c09;background:#fff;font-size:.9rem}
+.postcard h2,.postcard h3{padding-right:70px}
+.postcard .from{font-family:"Segoe Print","Bradley Hand",cursive,system-ui;font-size:1.05rem}
+.wall{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.wall .postcard dl{margin:0}
+.wall .postcard dt{font-size:.8rem;font-weight:700;color:var(--muted);margin-top:8px}
+.wall .postcard dd{margin:0;white-space:pre-wrap}
+
+/* Sticky notes */
+.notes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.note{border-radius:4px;padding:12px;min-height:110px;box-shadow:0 2px 5px rgba(0,0,0,.12);border-top:6px solid;white-space:pre-wrap}
+.note .ty{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px}
+.note .by{display:block;font-size:.8rem;color:var(--muted);margin-top:8px}
+.n-gap{background:#FFF0C2;border-color:var(--amber)} .n-concern{background:var(--orange-l);border-color:var(--orange)}
+.n-action{background:var(--green-l);border-color:var(--green)} .n-help{background:var(--blue-l);border-color:var(--blue)}
+.typechips .chip input:checked+span.t-gap{background:var(--amber);color:#1b1b1b;border-color:var(--amber)}
+.typechips .chip input:checked+span.t-concern{background:#C23D10;border-color:#C23D10}
+.typechips .chip input:checked+span.t-action{background:var(--green)}
+.typechips .chip input:checked+span.t-help{background:var(--blue);border-color:var(--blue)}
+.room{border-left:6px solid var(--line)}
+.room.R{border-left-color:var(--red)} .room.A{border-left-color:var(--amber)} .room.G{border-left-color:var(--green)}
+
+/* Results */
+.matrix{border-collapse:collapse;width:100%;min-width:640px}
+.matrix th,.matrix td{border-bottom:1px solid var(--line);padding:6px;text-align:center;vertical-align:middle}
+.matrix th:first-child,.matrix td:first-child{text-align:left;max-width:260px}
+.scroll-x{overflow-x:auto}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+.bar .track{background:#E6EAEE;border-radius:6px;height:20px;overflow:hidden}
+.bar .fill{height:100%;background:var(--green);border-radius:6px}
+.bar .fill.o{background:var(--orange)} .bar .fill.b{background:var(--blue)}
+.bar .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.cloud{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;padding:12px;line-height:1.1}
+.cloud span{font-weight:700}
+.placeholder{border:2px dashed var(--teal);background:#F4FBFA}
+.placeholder .tag{background:#145a57;color:#fff;font-size:.75rem;font-weight:800;border-radius:999px;padding:2px 10px}
+.reg{width:100%;border-collapse:collapse;font-size:.92rem}
+.reg th,.reg td{text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.reg th button{background:none;border:0;font:inherit;font-weight:700;cursor:pointer;min-height:44px;padding:0;color:var(--ink)}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{font-size:1.6rem;display:block}
+
+/* Admin */
+.adm .stat{font-size:.9rem;color:var(--green-d);font-weight:700;margin:0}
+.adm .help{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--muted);font-size:.9rem;margin:10px 0 14px}
+.adm details.acc{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff}
+.adm details.acc>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;padding:8px 14px;font-weight:700;list-style:none}
+.adm details.acc>summary::-webkit-details-marker{display:none}
+.adm details.acc>summary::before{content:"▸";transition:transform .2s;color:var(--muted)}
+.adm details.acc[open]>summary::before{transform:rotate(90deg)}
+.adm details.acc>.inner{padding:0 14px 14px}
+.adm details.acc details.acc{background:#FBFCFD}
+.edit-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:8px}
+.ag-edit{display:grid;grid-template-columns:110px 1fr;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}
+.ag-edit .full{grid-column:1/-1}
+@media(min-width:700px){.ag-edit{grid-template-columns:120px 1fr 180px auto;align-items:end}.ag-edit .full{grid-column:auto}}
+.ag-edit .field{margin:0}
+.group-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
+.tag-un{display:inline-block;background:var(--amber-l);border:1px solid #d7a000;border-radius:999px;padding:3px 10px;margin:3px;font-size:.85rem}
+.pinrow{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pinrow:last-child{border-bottom:0}
+.pinrow .pv{font-family:ui-monospace,Consolas,monospace;font-size:1.1rem;font-weight:700;letter-spacing:.15em}
+.pinrow .pf{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pinrow .pf input{max-width:130px}
+@media(min-width:800px){.pinrow{grid-template-columns:1.4fr 90px 2fr}.pinrow .pf{grid-column:auto;justify-content:flex-end}}
+.st-set{color:var(--green-d);font-weight:600} .st-new{color:#8a5a00;font-weight:600}
+
+/* Projector overlay */
+.projector{position:fixed;inset:0;z-index:300;background:#fff;overflow:auto;padding:24px 32px;font-size:1.15rem}
+.projector .ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;position:sticky;top:-24px;background:#fff;padding:8px 0;z-index:2}
+.projector h1{font-size:2rem;color:var(--green-d)}
+.projector .wall{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.projector .notes{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.projector .note{font-size:1.15rem}
+
+/* In-app confirmation dialog (native confirm() is blocked in sandboxed previews) */
+.modal-back{position:fixed;inset:0;z-index:500;background:rgba(15,23,32,.55);display:grid;place-items:center;padding:16px}
+.modal{background:#fff;border-radius:16px;padding:22px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);border-top:6px solid var(--green)}
+.modal.danger{border-top-color:var(--red-d)}
+.modal .row{margin-top:16px}
+
+/* Toast */
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));background:#1B2430;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:600;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:900px){#toast{bottom:24px}}
+
+/* Entry */
+.entry{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,var(--green) 0%,#0b5f36 55%,var(--blue) 100%)}
+.entry-card{width:100%;max-width:440px}
+.entry-card .logo{width:56px;height:56px;font-size:1.2rem;margin-bottom:12px}
+.stripe{height:6px;background:linear-gradient(90deg,var(--green) 0 20%,var(--orange) 20% 40%,var(--blue) 40% 60%,var(--amber) 60% 80%,var(--teal) 80%);margin:-22px -22px 18px;border-radius:14px 14px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* =====================================================================
+   POLISH – tabs, tables, sticky notes, general look and feel
+   ===================================================================== */
+[hidden]{display:none!important}
+body{background:linear-gradient(180deg,#e2f2e9 0,var(--bg) 320px) no-repeat,var(--bg)}
+.topbar{border-bottom:3px solid var(--orange);box-shadow:0 4px 16px rgba(0,70,35,.1)}
+.brand .logo{background:linear-gradient(135deg,var(--green-d),var(--green));box-shadow:0 2px 6px rgba(0,100,50,.35)}
+h1{display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+h1::before{content:"";width:6px;height:1.1em;border-radius:3px;background:var(--orange);flex:none}
+.card{border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.06)}
+.btn{transition:background .15s,border-color .15s,box-shadow .15s,transform .08s}
+.btn:hover{box-shadow:0 4px 12px rgba(16,24,40,.12)}.btn:active{transform:translateY(1px)}
+.btn.primary{box-shadow:0 2px 6px rgba(0,100,50,.28)}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(0,138,69,.18);outline:none}
+.subnav{border-radius:14px;box-shadow:inset 0 1px 2px rgba(16,24,40,.08)}
+/* tabs and sub-tabs */
+.vtabs{display:flex;gap:6px;overflow-x:auto;padding:0 2px;border-bottom:2px solid var(--line);margin-bottom:16px;scrollbar-width:thin}
+.stack>.vtabs+*{margin-top:0}
+.vt{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;border-radius:12px 12px 0 0;transition:background .15s,color .15s}
+.vt:hover{background:var(--green-l);color:var(--green-d)}
+.vt[aria-selected=true]{color:var(--green-d);border-bottom-color:var(--green);background:#fff;box-shadow:0 -2px 8px rgba(16,24,40,.05)}
+.vt .cnt{background:var(--blue-l);color:var(--blue);border-radius:99px;padding:1px 9px;font-size:.78rem}
+.vt[aria-selected=true] .cnt{background:var(--green);color:#fff}
+.vt .sym{font-size:.8rem}.vt[data-rag=R] .sym{color:var(--red-d)}.vt[data-rag=A] .sym{color:#9a6a00}.vt[data-rag=G] .sym{color:var(--green-d)}
+.vtabs .vtabs{margin-top:0}
+/* tables */
+.dt-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px;padding:10px;background:#F6F8FA;border:1px solid var(--line);border-radius:12px}
+.dt-bar input,.dt-bar select{min-height:44px;padding:0 12px;border:1.5px solid #AEB8C3;border-radius:10px;font:inherit;background:#fff;max-width:100%}
+.dt-bar input,.dt-bar select{width:auto;flex:0 1 auto}.dt-q,.nf-q{flex:1 1 220px!important;min-width:0}.dt-bar .btn{min-height:44px}
+.dt-count{margin-left:auto;font-size:.85rem;color:var(--muted);font-weight:600}
+.dt-sort{display:inline-flex;align-items:center;gap:6px;text-align:left}
+.dt-sort .arr{color:var(--green-d);font-size:.8rem}
+.dt thead th{background:#F1F4F7;white-space:nowrap}
+.dt th[aria-sort=ascending],.dt th[aria-sort=descending]{background:var(--green-l)}
+.reg tbody tr:nth-child(even),.matrix tbody tr:nth-child(even){background:#F8FAFB}
+.dt tbody tr:hover{background:var(--green-l)}
+.dt-empty td{text-align:center!important;padding:18px!important}
+/* kpis */
+.kpi{border-left:5px solid var(--green);box-shadow:0 1px 2px rgba(16,24,40,.05)}.kpi:nth-child(2){border-left-color:var(--orange)}.kpi:nth-child(3){border-left-color:var(--blue)}
+.kpi b{color:var(--green-d)}
+/* post-it notes */
+.notes{gap:18px}
+.note{position:relative;border-radius:2px 2px 18px 2px;padding:20px 14px 12px;transform:rotate(-.8deg);box-shadow:0 8px 14px rgba(16,24,40,.16),0 1px 2px rgba(16,24,40,.1);transition:transform .15s,box-shadow .15s}
+.note::after{content:"";position:absolute;top:-10px;left:50%;width:56px;height:16px;margin-left:-28px;background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(0,0,0,.14);transform:rotate(-2deg)}
+.note:nth-child(3n+2){transform:rotate(.9deg)}.note:nth-child(3n){transform:rotate(-.2deg)}
+.note:hover{transform:rotate(0) translateY(-3px) scale(1.02);box-shadow:0 14px 22px rgba(16,24,40,.2)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.note{transform:none!important}}
+.logo{background:none!important;box-shadow:none!important;overflow:hidden;padding:0}.logo svg{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+'use strict';
+/* =====================================================================
+   DATA – constants, storage schema and the data-access layer
+   ---------------------------------------------------------------------
+   All reads/writes go through `Store`. To move to a real backend,
+   re-implement Store.load / save / add / update with fetch() calls and
+   keep the rest of the app unchanged.
+   NOTE: PINs are stored in plain text in this demo (localStorage). A real
+   backend must hash PINs server-side and rate-limit sign-in attempts.
+   ===================================================================== */
+const STORAGE_KEY = 'workshopCompanion.data.v2';
+const SESSION_KEY = 'workshopCompanion.session.v2';
+const SCHEMA_VERSION = 2;
+const ADMIN_PIN = '1234';            // default facilitator PIN (changeable in Admin → Settings → Participants & PINs)
+const MAX_GROUPS = 5, MAX_MEMBERS = 5;
+const MAX_PIN_FAILS = 5, LOCKOUT_MS = 30000;
+const CATEGORIES = ['Plenary', 'Breakout', 'Stretch Break', 'Case Study', 'Activity', 'Lunch'];
+const RAG = { R: 'Red', A: 'Amber', G: 'Green' };
+const NOTE_TYPES = [
+  { id: 'gap', label: 'Gap' }, { id: 'concern', label: 'Concern' },
+  { id: 'action', label: 'Suggested action' }, { id: 'help', label: 'Help needed' }
+];
+/* Day 1 sub-sections: route slug → release key */
+const DAY1_SUBS = [
+  { slug: 'breakout1', key: 'b1', label: 'Breakout 1' },
+  { slug: 'breakout2', key: 'b2', label: 'Breakout 2' },
+  { slug: 'postcards', key: 'postcards', label: 'Postcards' }
+];
+const SECTIONS = [
+  { id: 'b1', label: 'Breakout 1', day: 1 }, { id: 'b2', label: 'Breakout 2', day: 1 },
+  { id: 'postcards', label: 'Postcards', day: 1 }, { id: 'day2', label: 'Day 2 challenge rooms', day: 2 }
+];
+const SETTINGS_TABS = [
+  { slug: 'sessions', label: 'Sessions' }, { slug: 'agenda', label: 'Agenda' },
+  { slug: 'participants', label: 'Participants & PINs' }, { slug: 'content', label: 'Content' },
+  { slug: 'groups', label: 'Groups' }, { slug: 'rooms', label: 'Day 2 rooms' }, { slug: 'data', label: 'Data & export' }
+];
+const VAGUE_PHRASES = ['poor execution', 'contractor issue', 'lack of collaboration', 'poor planning', 'communication', 'bad management',
+  'no ownership', 'lack of commitment', 'poor coordination', 'bureaucracy', 'teamwork', 'lack of focus', 'delays', 'funding'];
+
+/* Deterministic pseudo-random generator (mulberry32) for demo data */
+function seededRandom(seed) {
+  return function () {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------------------------------------------------------------------
+   >>> DUMMY DATA – START (replace this block with real workshop content)
+   --------------------------------------------------------------------- */
+function buildDemoData() {
+  const participants = ['Adaeze O.', 'Babatunde A.', 'Chinedu E.', 'Damilola K.', 'Emeka N.', 'Funmilayo B.', 'Gbenga O.', 'Halima S.', 'Ifeanyi U.',
+    'Jumoke A.', 'Kelechi I.', 'Lanre F.', 'Musa I.', 'Ngozi C.', 'Obinna M.', 'Olumide T.', 'Precious E.', 'Rukayat B.', 'Segun D.',
+    'Temitope A.', 'Uche O.', 'Victoria E.', 'Wale A.', 'Yetunde O.', 'Zainab M.', 'Ikechukwu N.', 'Bisola F.'];
+  /* Demo returning users (everyone else is a first-time user and creates a PIN) */
+  const pins = { 'Adaeze O.': '1111', 'Babatunde A.': '2222', 'Funmilayo B.': '3333' };
+
+  const ag = (time, title, cat) => ({ id: uid('ag'), time, title, cat });
+  const day1 = [
+    ag('08:00', 'Registration & coffee', 'Activity'),
+    ag('08:30', 'Welcome & workshop objectives', 'Plenary'),
+    ag('08:45', 'Safety moment', 'Plenary'),
+    ag('09:00', 'Keynote: Delivering on what we commit', 'Plenary'),
+    ag('09:45', 'Stretch break', 'Stretch Break'),
+    ag('10:00', 'Case study walkthrough: five 2026 commitments', 'Case Study'),
+    ag('10:45', 'Breakout 1 – From Recurring Patterns to Root Causes (60 min)', 'Breakout'),
+    ag('11:45', 'Stretch break', 'Stretch Break'),
+    ag('12:00', 'Lunch', 'Lunch'),
+    ag('13:00', 'Breakout 1 debrief', 'Plenary'),
+    ag('13:45', '2027 readiness briefing', 'Plenary'),
+    ag('14:30', 'Breakout 2 – 2027 Delivery Readiness', 'Breakout'),
+    ag('15:45', 'Stretch break', 'Stretch Break'),
+    ag('16:00', 'Commitment postcards', 'Activity'),
+    ag('16:30', 'Day 1 close', 'Plenary')
+  ];
+  const day2 = [
+    ag('08:30', 'Safety moment', 'Plenary'),
+    ag('08:45', 'Our mandate for 2027', 'Plenary'),
+    ag('09:30', 'Evidence: 2026 delivery review', 'Case Study'),
+    ag('10:30', 'Stretch break', 'Stretch Break'),
+    ag('10:45', 'Readiness walk-through by challenge area', 'Activity'),
+    ag('12:30', 'Lunch', 'Lunch'),
+    ag('13:30', 'Actions & owners', 'Breakout'),
+    ag('15:00', 'Close & next steps', 'Plenary')
+  ];
+
+  const patterns = [
+    { id: 'p1', text: 'Commitment made before end-to-end readiness was secured' },
+    { id: 'p2', text: 'Scope, specification or approvals matured after commitment' },
+    { id: 'p3', text: 'Critical equipment, materials or marine resources not secured' },
+    { id: 'p4', text: 'Dependencies on other teams or contractors not actively managed' },
+    { id: 'p5', text: 'Early warning signs seen but not escalated in time' },
+    { id: 'p6', text: 'No single accountable owner for end-to-end delivery' }
+  ];
+  const cases = [
+    { id: 'c1', name: 'Yoho restoration', summary: 'Restore Yoho production after the extended shut-in and topsides repair scope.', committed: 'Restart by April 2026', status: 'Not restarted' },
+    { id: 'c2', name: 'Etim Mopu start-up', summary: 'Start up the Etim mobile offshore production unit to bring shut-in volumes back.', committed: 'Start-up March 2026', status: 'Barge not on location' },
+    { id: 'c3', name: 'BRT', summary: 'Bring the BRT facility on stream as committed in the 2026 business plan.', committed: 'Start-up July 2026', status: 'Not started up' },
+    { id: 'c4', name: 'Dredging', summary: 'Channel dredging campaign to secure year-round marine access to the location.', committed: 'Start July 2026, finish February 2027', status: 'Start slipped' },
+    { id: 'c5', name: 'Fire trucks', summary: 'Procure replacement fire trucks to restore emergency response capability.', committed: 'Procure in 2026', status: 'Now forecast 2027' }
+  ];
+  const causes = ['Lack of competence', 'Lack of leadership steer', 'Workforce shortage', 'Inability to delegate', 'Culture of silence',
+    'Unclear accountability', 'Long procurement lead times', 'Budget approval delays', 'Over-optimistic planning', 'Weak interface management',
+    'Late risk escalation', 'Competing priorities'].map((t, i) => ({ id: 'rc' + (i + 1), text: t }));
+
+  const themeSets = [
+    { id: 'ts1', name: 'Wells delivery', themes: [
+      { id: 't1', name: 'Drilling (rig)', rag: 'R', note: 'Rig contract signed but mobilisation date not confirmed; long-lead wellheads still in transit.' },
+      { id: 't2', name: 'Workover / wellwork barge', rag: 'A', note: 'Barge identified; certification and crew readiness to be verified before Q1 campaign.' }] },
+    { id: 'ts2', name: 'Integrity & projects', themes: [
+      { id: 't3', name: 'Integrity shutdowns', rag: 'A', note: 'Shutdown windows agreed; material call-off for two platforms still open.' },
+      { id: 't4', name: 'Key projects', rag: 'R', note: 'Two projects lack approved FID packages; engineering resourcing below plan.' }] },
+    { id: 'ts3', name: 'Operations', themes: [
+      { id: 't5', name: 'JIV', rag: 'A', note: 'JIV budget alignment pending with partners; cash-call timing risk for H1.' },
+      { id: 't6', name: 'Operations & maintenance', rag: 'G', note: 'PM compliance at 88%; critical spares list refreshed and funded.' }] },
+    { id: 'ts4', name: 'Production', themes: [
+      { id: 't7', name: 'Production & quick wins', rag: 'G', note: 'Gas-lift optimisation and choke reviews already adding volumes; keep momentum.' },
+      { id: 't8', name: 'Exploration', rag: 'A', note: 'Prospect maturation on track; seismic reprocessing contract awaiting award.' }] }
+  ];
+  const groups = [
+    { id: 'gA', name: 'Group A', setId: 'ts1', members: participants.slice(0, 5) },
+    { id: 'gB', name: 'Group B', setId: 'ts2', members: participants.slice(5, 10) },
+    { id: 'gC', name: 'Group C', setId: 'ts3', members: participants.slice(10, 15) },
+    { id: 'gD', name: 'Group D', setId: 'ts4', members: participants.slice(15, 20) }
+  ];
+  const rooms = [
+    { id: 'r1', name: 'Drilling rig & wells', presenter: 'Chinedu E.', rag: 'R', summary: 'Rig mobilisation and long-lead well materials are the critical path for Q2 spud.', open: false },
+    { id: 'r2', name: 'Workover', presenter: 'Halima S.', rag: 'A', summary: 'Barge secured in principle; crew competence and certification checks outstanding.', open: false },
+    { id: 'r3', name: 'Subsurface maturation', presenter: 'Olumide T.', rag: 'A', summary: 'Two of five candidates need updated static models before well proposals.', open: false },
+    { id: 'r4', name: 'Topsides readiness & flowlines', presenter: 'Ngozi C.', rag: 'R', summary: 'Flowline replacement scope not fully defined; tie-in windows depend on shutdown plan.', open: false },
+    { id: 'r5', name: 'Design engineering', presenter: 'Segun D.', rag: 'G', summary: 'Design basis frozen for priority scopes; reviews scheduled with operations.', open: false },
+    { id: 'r6', name: 'Marine vessels', presenter: 'Kelechi I.', rag: 'A', summary: 'Vessel pool tight in H1; contract extensions under negotiation.', open: false }
+  ];
+
+  /* 15 Breakout 1 responses generated deterministically */
+  const rnd = seededRandom(2026);
+  const pBias = { p1: .86, p2: .7, p3: .6, p4: .52, p5: .42, p6: .3 };
+  const caseAdj = { c1: .05, c2: .1, c3: 0, c4: -.05, c5: -.12 };
+  const causeW = [5, 9, 6, 3, 7, 8, 7, 4, 8, 5, 6, 3];
+  const comments = [
+    'Restart date was set before the compressor overhaul scope was approved.', 'Barge contract was still in tendering when the March date was announced.',
+    'Nobody owned the interface between projects and operations for the tie-in.', 'Long-lead valves ordered late; vendor quoted 32 weeks.',
+    'Issues raised in weekly calls but no escalation route to leadership.', 'Budget approval took four months after commitment.',
+    'Marine permits and dredging spread not secured before the start date.', 'Fire truck specification changed twice after the commitment.',
+    'Workforce stretched across three campaigns at the same time.', 'Poor execution', 'Contractor issue', 'Lack of collaboration',
+    'Readiness checklist was not used before committing dates to the board.', 'Leadership steer came late and priorities kept shifting.'
+  ];
+  const pick = arr => arr[Math.floor(rnd() * arr.length)];
+  function pickCauses() {
+    const n = 3 + Math.floor(rnd() * 3), chosen = new Set();
+    while (chosen.size < n) {
+      const total = causeW.reduce((a, b) => a + b, 0); let r = rnd() * total;
+      for (let i = 0; i < causeW.length; i++) { r -= causeW[i]; if (r <= 0) { chosen.add(causes[i].id); break; } }
+    }
+    return Array.from(chosen);
+  }
+  const controls = ['Stage-gate readiness review before any date is committed', 'Long-lead items tracked weekly at leadership meeting',
+    'Single accountable owner named in every commitment', 'Marine resource plan signed off before commitment', 'Approval maturity check in business plan'];
+  const triggers = ['Contract not awarded 12 weeks before start', 'Critical material ETA slips > 2 weeks', 'Approval outstanding at 60 days to start',
+    'Two consecutive missed milestones', 'Vessel not confirmed 8 weeks ahead'];
+  const b1 = [];
+  for (let i = 0; i < 15; i++) {
+    const answers = {};
+    cases.forEach(c => {
+      const pat = {};
+      patterns.forEach(p => { pat[p.id] = rnd() < Math.min(.97, pBias[p.id] + caseAdj[c.id]) ? 'yes' : 'no'; });
+      answers[c.id] = { patterns: pat, causes: pickCauses(), comment: rnd() < .55 ? pick(comments) : '',
+        control: pick(controls), owner: pick(participants), trigger: pick(triggers) };
+    });
+    b1.push({ id: 'b1_seed' + i, author: participants[(i * 2) % participants.length], ts: Date.now() - (15 - i) * 600000, answers });
+  }
+
+  const b2 = [
+    { id: 'b2_s1', groupId: 'gA', themeId: 't1', author: 'Adaeze O.', ts: Date.now() - 5e6,
+      q1: 'Rig contract signed late; wellheads ordered after the spud date was announced.', q2: 'Long-lead tracker now reviewed weekly.',
+      q3: 'Rig mobilisation date still unconfirmed.', actions: [{ text: 'Confirm rig mobilisation date with contractor', owner: 'Chinedu E.', due: '2027-01-31' }] },
+    { id: 'b2_s2', groupId: 'gB', themeId: 't4', author: 'Funmilayo B.', ts: Date.now() - 4e6,
+      q1: 'Projects committed before FID packages were mature.', q2: 'Stage-gate checklist introduced.', q3: 'Engineering resourcing below plan.',
+      actions: [{ text: 'Approve engineering resourcing plan', owner: 'Segun D.', due: '2027-02-15' }, { text: 'Complete FID packages for top 2 projects', owner: 'Halima S.', due: '2027-03-31' }] },
+    { id: 'b2_s3', groupId: 'gC', themeId: 't5', author: 'Kelechi I.', ts: Date.now() - 3e6,
+      q1: 'JIV cash calls lagged behind activity plan.', q2: 'Monthly partner alignment meeting set up.', q3: 'H1 cash-call timing.',
+      actions: [{ text: 'Agree H1 cash-call schedule with partners', owner: 'Lanre F.', due: '2027-01-20' }] },
+    { id: 'b2_s4', groupId: 'gD', themeId: 't7', author: 'Olumide T.', ts: Date.now() - 2e6,
+      q1: 'Quick wins competed with major projects for the same crews.', q2: 'Dedicated optimisation crew agreed.', q3: 'Spares for gas-lift valves.',
+      actions: [{ text: 'Ring-fence optimisation crew for Q1', owner: 'Yetunde O.', due: '2027-01-15' }, { text: 'Fund gas-lift valve spares', owner: 'Precious E.', due: '2027-02-28' }] }
+  ];
+  const postcards = [
+    { id: 'pc1', author: 'Babatunde A.', name: 'Babatunde A.', behaviour: 'We accepted dates before checking materials were on the ground.', differently: 'Ask for the readiness checklist before I sign off any date.', need: 'Back me when I push a date out for good reasons.', ts: Date.now() - 4e6 },
+    { id: 'pc2', author: 'Ngozi C.', name: 'Ngozi C.', behaviour: 'Bad news travelled slowly in my team.', differently: 'Open every weekly with "what is at risk?".', need: 'Respond to early warnings without blame.', ts: Date.now() - 3e6 },
+    { id: 'pc3', author: 'Wale A.', name: 'Wale A.', behaviour: 'I held decisions that my leads could have made.', differently: 'Delegate approvals under my threshold to supervisors.', need: 'Clear delegation of authority guidance.', ts: Date.now() - 2e6 },
+    { id: 'pc4', author: 'Zainab M.', name: 'Zainab M.', behaviour: 'Interfaces with marine were assumed, not agreed.', differently: 'Hold a joint plan review with marine monthly.', need: 'One marine priority list for the whole asset.', ts: Date.now() - 1e6 }
+  ];
+  const notes = [
+    { id: 'n1', roomId: 'r1', type: 'gap', text: 'No confirmed rig move date in the plan.', author: 'Emeka N.', ts: Date.now() - 4e6 },
+    { id: 'n2', roomId: 'r1', type: 'help', text: 'Need procurement to expedite wellhead clearance.', author: 'Musa I.', ts: Date.now() - 3e6 },
+    { id: 'n3', roomId: 'r4', type: 'concern', text: 'Flowline scope may grow after inspection.', author: 'Uche O.', ts: Date.now() - 2e6 },
+    { id: 'n4', roomId: 'r6', type: 'action', text: 'Pool vessels across assets with a single weekly schedule.', author: 'Victoria E.', ts: Date.now() - 1e6 }
+  ];
+
+  return {
+    version: SCHEMA_VERSION,
+    config: {
+      released: { b1: false, b2: false, postcards: false, day2: false },
+      agenda: { day1: clone(day1), day2: clone(day2) },
+      agendaDraft: { day1, day2 },
+      agendaPublishedAt: null,
+      nowHighlight: { day1: true, day2: true },
+      participants, pins, adminPin: ADMIN_PIN,
+      b1: { patterns, cases, causes },
+      themeSets, groups, groupsPublishedAt: null, groupsDirty: false, rooms
+    },
+    data: { b1, b2, postcards, notes }
+  };
+}
+/* ---------------------------------------------------------------------
+   <<< DUMMY DATA – END
+   --------------------------------------------------------------------- */
+
+const Store = {
+  db: null,
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) { const d = JSON.parse(raw); if (d && d.version === SCHEMA_VERSION && d.config && d.data) { this.db = d; return; } }
+    } catch (e) { /* storage blocked or corrupt – keep / seed in memory */ }
+    if (!this.db) this.db = buildDemoData();
+    this.save();
+  },
+  save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.db)); }
+    catch (e) { if (!Store._warned) { Store._warned = true; toast('Browser storage is unavailable – changes last only until you close this page.'); } }
+  },
+  reset() { this.db = buildDemoData(); this.save(); },
+  get cfg() { return this.db.config; },
+  list(coll) { return this.db.data[coll]; },
+  add(coll, item) { this.db.data[coll].push(item); this.save(); return item; },
+  update(coll, id, patch) { const it = this.db.data[coll].find(x => x.id === id); if (it) { Object.assign(it, patch); this.save(); } return it; },
+  setCfg(fn) { fn(this.db.config); this.save(); },
+  /* Auth (a real backend would verify server-side) */
+  hasPin(name) { return !!(this.cfg.pins || {})[name]; },
+  checkPin(name, pin) { return (this.cfg.pins || {})[name] === pin; },
+  setPin(name, pin) { this.setCfg(c => { c.pins = c.pins || {}; if (pin) c.pins[name] = pin; else delete c.pins[name]; }); },
+  checkAdminPin(pin) { return (this.cfg.adminPin || ADMIN_PIN) === pin; }
+};
+
+/* =====================================================================
+   STATE – per-device session + transient UI state + routing
+   ===================================================================== */
+const Session = {
+  s: {},
+  load() { try { const v = JSON.parse(localStorage.getItem(SESSION_KEY)); if (v) this.s = v; } catch (e) { /* keep in-memory session */ } },
+  save() { try { localStorage.setItem(SESSION_KEY, JSON.stringify(this.s)); } catch (e) { } },
+  signOut() { this.s.name = null; this.s.isAdmin = false; this.save(); }
+};
+/* Per-user device state (drafts, dismissed banners) – kept across sign-outs */
+function U() { const k = me() || '_'; Session.s.users = Session.s.users || {}; return Session.s.users[k] || (Session.s.users[k] = {}); }
+
+const state = {
+  agendaDay: 'day1', entryMode: 'participant', entryName: '', projector: null, menuOpen: false, showPins: true,
+  b2Preview: null, b2Forms: {}, pcForm: null, noteForms: {}, sort: { key: 'due', dir: 1 }, fails: 0, lockUntil: 0
+};
+
+/* Hash router: #/agenda · #/day1/{breakout1|breakout2|postcards} · #/day2
+   #/admin/settings/{sessions|agenda|participants|content|groups|rooms|data}
+   #/admin/results/day1/{breakout1|breakout2|postcards} · #/admin/results/day2 */
+let R = { top: 'agenda' };
+function parseRoute() {
+  const p = (location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
+  const r = { top: p[0] || 'agenda' };
+  const subOk = s => DAY1_SUBS.some(x => x.slug === s);
+  if (r.top === 'day1') r.sub = subOk(p[1]) ? p[1] : 'breakout1';
+  else if (r.top === 'admin' && isAdmin()) {
+    r.mode = p[1] === 'results' ? 'results' : 'settings';
+    if (r.mode === 'settings') r.sub = SETTINGS_TABS.some(t => t.slug === p[2]) ? p[2] : 'sessions';
+    else { r.day = p[2] === 'day2' ? 'day2' : 'day1'; if (r.day === 'day1') r.sub = subOk(p[3]) ? p[3] : 'breakout1'; }
+  } else if (!['agenda', 'day2'].includes(r.top)) r.top = 'agenda';
+  return r;
+}
+function routePath(r) {
+  if (r.top === 'day1') return 'day1/' + r.sub;
+  if (r.top === 'admin') return r.mode === 'settings' ? 'admin/settings/' + r.sub : (r.day === 'day2' ? 'admin/results/day2' : 'admin/results/day1/' + r.sub);
+  return r.top;
+}
+function go(path) {
+  if ((location.hash || '').replace(/^#\/?/, '') === path) { render(); return; }
+  location.hash = '#/' + path;
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"'`]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c])); }
+function uid(p) { return (p || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function toMin(t) { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+function sortAgenda(a) { return a.slice().sort((x, y) => (toMin(x.time) ?? 9999) - (toMin(y.time) ?? 9999)); }
+function catKey(c) { return String(c || '').replace(/\s+/g, ''); }
+function fmtTs(ts) { try { return new Date(ts).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+function fmtDate(d) { if (!d) return ''; const dt = new Date(d + 'T00:00:00'); return isNaN(dt) ? d : dt.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
+function getPath(o, p) { return p.split('.').reduce((a, k) => a == null ? a : a[k], o); }
+function setPath(o, p, v) { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => a[k], o); t[last] = v; }
+function sameName(a, b) { return String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase(); }
+function me() { return Session.s.name || ''; }
+function isAdmin() { return !!Session.s.isAdmin; }
+function isMine(item) { return sameName(item.author, me()); }
+function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+function initials(n) { return String(n || '?').replace(/\./g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join(''); }
+function isPin(v) { return /^\d{4}$/.test(String(v || '')); }
+function toast(msg) {
+  const t = $('#toast'); if (!t) return; t.textContent = ''; clearTimeout(toast._t);
+  setTimeout(() => { t.textContent = msg; t.classList.add('show'); toast._t = setTimeout(() => t.classList.remove('show'), 3200); }, 40);
+}
+/* In-app confirmation dialog → Promise<boolean>. Esc cancels, Tab is trapped. */
+function askConfirm(message, opts) {
+  opts = opts || {};
+  return new Promise(resolve => {
+    const root = $('#modal-root'); const prev = document.activeElement;
+    root.innerHTML = `<div class="modal-back" data-m="back"><div class="modal ${opts.danger ? 'danger' : ''}" role="alertdialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-desc">
+      <h2 id="m-title">${esc(opts.title || 'Please confirm')}</h2><p id="m-desc">${esc(message)}</p>
+      <div class="row end"><button type="button" class="btn" data-m="no">${esc(opts.cancel || 'Cancel')}</button>
+      <button type="button" class="btn ${opts.danger ? 'danger solid' : 'primary'}" data-m="yes">${esc(opts.ok || 'OK')}</button></div></div></div>`;
+    const done = v => { document.removeEventListener('keydown', onKey, true); root.onclick = null; root.innerHTML = ''; if (prev && prev.isConnected) prev.focus(); resolve(v); };
+    const onKey = e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); }
+      else if (e.key === 'Tab') { const b = $$('.modal button', root); const i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); }
+    };
+    root.onclick = e => { const m = e.target.closest('[data-m]'); if (!m) return; if (m.dataset.m === 'yes') done(true); else if (m.dataset.m === 'no' || (m.dataset.m === 'back' && e.target === m)) done(false); };
+    document.addEventListener('keydown', onKey, true);
+    $('[data-m="no"]', root).focus();
+  });
+}
+function isVague(text) {
+  const t = String(text || '').trim().toLowerCase(); if (!t) return false;
+  const words = t.split(/\s+/).length;
+  return (VAGUE_PHRASES.some(p => t.includes(p)) && words < 14) || words < 4;
+}
+function ragPill(r) { return `<span class="pill rag-${esc(r)}">${r === 'R' ? '●' : r === 'A' ? '▲' : '■'} ${esc(RAG[r] || r)}</span>`; }
+function participantOptions(sel, emptyLabel) {
+  return `<option value="">${esc(emptyLabel || 'Choose a person…')}</option>` + Store.cfg.participants.map(p => `<option value="${esc(p)}"${sameName(p, sel) ? ' selected' : ''}>${esc(p)}</option>`).join('');
+}
+function myGroup() { const c = Store.cfg; if (!c.groupsPublishedAt) return null; return c.groups.find(g => g.members.some(m => sameName(m, me()))) || null; }
+function themeSet(id) { return Store.cfg.themeSets.find(s => s.id === id); }
+function findTheme(id) { for (const s of Store.cfg.themeSets) { const t = s.themes.find(x => x.id === id); if (t) return { set: s, theme: t }; } return null; }
+function groupById(id) { return Store.cfg.groups.find(g => g.id === id); }
+function joinList(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function nowMinutes() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+function isTyping() { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.type !== 'radio'; }
+function modalOpen() { return !!$('#modal-root').firstChild; }
+function subLabel(slug) { return (DAY1_SUBS.find(s => s.slug === slug) || {}).label || ''; }
+
+/* CSV export (UTF-8 with BOM for Excel; guards against formula injection) */
+function csvCell(v) { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function downloadCsv(name, rows) {
+  const blob = new Blob(['\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); const url = URL.createObjectURL(blob);
+  a.href = url; a.download = `${name}-${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 500);
+  toast(`Exported ${rows.length - 1} rows to ${name}.csv`);
+}
+
+/* Breakout 1 aggregation */
+function b1Stats() {
+  const { patterns, cases, causes } = Store.cfg.b1; const resp = Store.list('b1');
+  const matrix = {}; const causeCount = {}; causes.forEach(c => causeCount[c.id] = 0);
+  patterns.forEach(p => {
+    matrix[p.id] = {};
+    cases.forEach(c => {
+      let y = 0, n = 0;
+      resp.forEach(r => { const a = r.answers[c.id]; if (a && a.patterns[p.id]) { n++; if (a.patterns[p.id] === 'yes') y++; } });
+      matrix[p.id][c.id] = n ? Math.round(y / n * 100) : 0;
+    });
+  });
+  resp.forEach(r => cases.forEach(c => { const a = r.answers[c.id]; if (a) a.causes.forEach(id => { if (id in causeCount) causeCount[id]++; }); }));
+  const patternRank = patterns.map(p => ({ label: p.text, v: Math.round(cases.reduce((s, c) => s + matrix[p.id][c.id], 0) / (cases.length || 1)) })).sort((a, b) => b.v - a.v);
+  const causeRank = causes.map(c => ({ label: c.text, v: causeCount[c.id] })).sort((a, b) => b.v - a.v);
+  return { matrix, patternRank, causeRank, n: resp.length };
+}
+function wordFreq(texts) {
+  const stop = new Set('the a an and or of to in on for with was were is are be been not no but by at as it its this that from we our they their there had has have before after than then into out up so all any can more most only one two very when what which who will would should could i my me us also still same over under about'.split(' '));
+  const f = {};
+  texts.forEach(t => String(t).toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).forEach(w => { if (w.length > 2 && !stop.has(w) && !/^\d+$/.test(w)) f[w] = (f[w] || 0) + 1; }));
+  return Object.entries(f).sort((a, b) => b[1] - a[1]).slice(0, 45);
+}
+function allActions() {
+  const out = [];
+  Store.list('b2').forEach(p => {
+    const ft = findTheme(p.themeId); const g = groupById(p.groupId);
+    (p.actions || []).forEach(a => out.push({ text: a.text, owner: a.owner, due: a.due, theme: ft ? ft.theme.name : '', group: g ? g.name : '', by: p.author }));
+  });
+  return out;
+}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+function render() {
+  const app = $('#app');
+  // A participant removed from the master list is signed out
+  if (Session.s.name && !isAdmin() && !Store.cfg.participants.includes(Session.s.name)) Session.signOut();
+  R = parseRoute();
+  const focusId = document.activeElement && document.activeElement.id;
+  const scrollY = window.scrollY;
+  if (!Session.s.name) { document.body.classList.add('no-tabs'); app.innerHTML = viewEntry(); }
+  else { document.body.classList.remove('no-tabs'); app.innerHTML = viewShell(); }
+  if (state.projector) app.insertAdjacentHTML('beforeend', viewProjector());
+  enhance(app);
+  if (focusId && !modalOpen()) { const el = document.getElementById(focusId); if (el) el.focus({ preventScroll: true }); }
+  window.scrollTo(0, scrollY);
+  if (Session.s.name && R.top === 'day1' && R.sub === 'breakout1') updateB1Live();
+}
+
+/* ---------- Sign-in ---------- */
+function viewEntry() {
+  const c = Store.cfg;
+  const locked = Date.now() < state.lockUntil;
+  if (state.entryMode === 'admin') {
+    return `<main class="entry" id="main"><div class="card pad-lg entry-card"><div class="stripe"></div>
+      <div class="logo" aria-hidden="true">WC</div><h1>Admin sign-in</h1>
+      <form data-form="admin" novalidate>
+        <div class="field"><label for="adm-pin">Admin PIN</label><input id="adm-pin" class="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required aria-describedby="adm-hint">
+        <p class="hint" id="adm-hint">4 digits.${(c.adminPin || ADMIN_PIN) === ADMIN_PIN ? ' Demo PIN: 1234.' : ''}</p></div>
+        <p id="entry-err" class="err" role="alert"></p>
+        <button class="btn primary block" type="submit" ${locked ? 'disabled' : ''}>Sign in as Admin</button>
+      </form>
+      <p style="text-align:center;margin:8px 0 0"><button class="linklike" data-act="entryMode" data-mode="participant">← Back to participant sign-in</button></p>
+    </div></main>`;
+  }
+  const n = state.entryName; const returning = n && Store.hasPin(n);
+  const pinFields = !n ? '' : returning
+    ? `<div class="callout">👋 Welcome back, <b>${esc(n)}</b>. Enter your PIN.</div>
+       <div class="field"><label for="pin1">Your 4-digit PIN</label><input id="pin1" class="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required>
+       <p class="hint">Forgotten it? Ask the facilitator to reset your PIN.</p></div>`
+    : `<div class="callout">✨ First time here, <b>${esc(n)}</b>? Create a 4-digit PIN. You'll use it every time you sign in.</div>
+       <div class="field"><label for="pin1">Create PIN</label><input id="pin1" class="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required></div>
+       <div class="field"><label for="pin2">Confirm PIN</label><input id="pin2" class="pin" name="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required></div>`;
+  return `<main class="entry" id="main"><div class="card pad-lg entry-card"><div class="stripe"></div>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="eg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00A355"/><stop offset="1" stop-color="#006B35"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#eg2)"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18.79 17.11A9 9 0 0 1 18.79 30.89"/><path d="M23.28 11.74A16 16 0 0 1 23.28 36.26" stroke-opacity=".7"/><path d="M27.78 6.38A23 23 0 0 1 27.78 41.62" stroke-opacity=".4"/></g><circle cx="13" cy="24" r="4.2" fill="#F05A28"/></svg></div><h1>Echo</h1>
+    <p class="muted">Leadership Offsite · 2027 Delivery Readiness</p>
+    <form data-form="enter" novalidate>
+      <div class="field"><label for="entry-name">Your display name</label>
+        <select id="entry-name" name="name" data-ui="entryName" required>${participantOptions(n, 'Select your name…')}</select>
+        <p class="hint">Your name is shown on everything you post.</p></div>
+      ${pinFields}
+      <p id="entry-err" class="err" role="alert"></p>
+      <button class="btn primary block" type="submit" ${!n || locked ? 'disabled' : ''}>${returning || !n ? 'Sign in' : 'Create PIN & sign in'}</button>
+    </form>
+    <p style="text-align:right;margin:10px 0 0"><button class="linklike small" data-act="entryMode" data-mode="admin" style="color:#4F5B69">Admin</button></p>
+  </div></main>`;
+}
+
+/* ---------- Shell & navigation ---------- */
+function navTabs() {
+  const c = Store.cfg;
+  const day1Locked = DAY1_SUBS.every(s => !c.released[s.key]);
+  const lk = on => on ? ' <span aria-hidden="true">🔒</span><span class="sr">(locked)</span>' : '';
+  const cur = t => R.top === t ? 'aria-current="page"' : '';
+  let h = `<a class="tab" href="#/agenda" ${cur('agenda')}><span class="ic" aria-hidden="true">🗓️</span><span>Agenda</span></a>
+    <div class="navdd ${state.menuOpen ? 'open' : ''}">
+      <button type="button" class="tab" id="day1-btn" data-act="toggleMenu" aria-haspopup="true" aria-expanded="${state.menuOpen}" aria-controls="day1-menu" ${cur('day1')}>
+        <span class="ic" aria-hidden="true">📋</span><span>Day 1${lk(day1Locked)} <span class="caret" aria-hidden="true">▾</span></span></button>
+      <div class="menu" id="day1-menu" role="menu" aria-label="Day 1 sessions">
+        ${DAY1_SUBS.map(s => `<a role="menuitem" href="#/day1/${s.slug}" ${R.top === 'day1' && R.sub === s.slug ? 'aria-current="page"' : ''}><span>${s.label}</span>${!c.released[s.key] ? '<span aria-hidden="true">🔒</span><span class="sr">(locked)</span>' : ''}</a>`).join('')}
+      </div></div>
+    <a class="tab" href="#/day2" ${cur('day2')}><span class="ic" aria-hidden="true">🚪</span><span>Day 2${lk(!c.released.day2)}</span></a>`;
+  if (isAdmin()) h += `<a class="tab" href="#/admin/settings/sessions" ${cur('admin')}><span class="ic" aria-hidden="true">⚙️</span><span>Admin</span></a>`;
+  return h;
+}
+function viewBanners() {
+  const c = Store.cfg; let h = ''; const u = U();
+  if (c.agendaPublishedAt && u.dismissAgenda !== c.agendaPublishedAt) {
+    h += `<div class="banner info" role="region" aria-label="Agenda update"><span class="msg">📣 Agenda updated (${esc(fmtTs(c.agendaPublishedAt))}).</span>
+      <a class="btn sm" href="#/agenda">View agenda</a><button class="btn sm ghost" data-act="dismiss" data-what="agenda" aria-label="Dismiss agenda update">Dismiss ✕</button></div>`;
+  }
+  const g = myGroup();
+  if (g && u.dismissGroups !== c.groupsPublishedAt) {
+    const s = themeSet(g.setId);
+    h += `<div class="banner ok" role="region" aria-label="Group assignment"><span class="msg">👥 You are in ${esc(g.name)} (${esc(s ? s.name : '')}). Your Breakout 2 themes: ${esc(s ? joinList(s.themes.map(t => t.name)) : '')}.</span>
+      <a class="btn sm" href="#/day1/breakout2">Open Breakout 2</a><button class="btn sm ghost" data-act="dismiss" data-what="groups" aria-label="Dismiss group notification">Dismiss ✕</button></div>`;
+  }
+  return h;
+}
+function viewShell() {
+  const views = { agenda: viewAgenda, day1: viewDay1, day2: viewDay2, admin: viewAdmin };
+  const av = isAdmin() ? '<span class="avatar admin" aria-label="Signed in as Admin">Admin</span>'
+    : `<span class="avatar" aria-hidden="true">${esc(initials(me()))}</span><span class="name" title="${esc(me())}">${esc(me())}</span>`;
+  return `<a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="eg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00A355"/><stop offset="1" stop-color="#006B35"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#eg2)"/><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18.79 17.11A9 9 0 0 1 18.79 30.89"/><path d="M23.28 11.74A16 16 0 0 1 23.28 36.26" stroke-opacity=".7"/><path d="M27.78 6.38A23 23 0 0 1 27.78 41.62" stroke-opacity=".4"/></g><circle cx="13" cy="24" r="4.2" fill="#F05A28"/></svg></span><span class="bt">Echo</span></div>
+    <nav class="tabs" aria-label="Main menu">${navTabs()}</nav>
+    <div class="who">${av}<button type="button" class="btn sm ghost" id="sign-out" data-act="signout">Sign out</button></div>
+  </header>
+  ${viewBanners()}
+  <main id="main" tabindex="-1" class="wrap">${(views[R.top] || viewAgenda)()}</main>`;
+}
+function subnav(label, items) {
+  return `<nav class="subnav" aria-label="${esc(label)}">${items.map(i => `<a href="#/${i.path}" ${i.cur ? 'aria-current="page"' : ''}>${esc(i.label)}${i.locked ? ' <span aria-hidden="true">🔒</span><span class="sr">(locked)</span>' : ''}</a>`).join('')}</nav>`;
+}
+function viewLocked(label) {
+  return `<div class="card locked"><div class="big" aria-hidden="true">🔒</div><h1>${esc(label)} isn't open yet</h1>
+    <p class="muted">Your facilitator will release this section when it's time. It will appear here automatically – no need to refresh.</p>
+    <a class="btn" href="#/agenda">See the agenda</a></div>`;
+}
+function lockGate(id, label) {
+  if (Store.cfg.released[id]) return '';
+  if (isAdmin()) return `<div class="preview-note" role="note">🔒 ${esc(label)} is locked for participants. You are previewing as Admin.</div>`;
+  return null;
+}
+
+/* ---------- Agenda ---------- */
+function viewAgenda() {
+  const c = Store.cfg; const day = state.agendaDay;
+  const items = sortAgenda(c.agenda[day] || []);
+  let nowIdx = -1, nextIdx = -1;
+  if (c.nowHighlight[day]) {
+    const n = nowMinutes();
+    items.forEach((it, i) => { const s = toMin(it.time); const e = i < items.length - 1 ? toMin(items[i + 1].time) : s + 30; if (s != null && n >= s && n < e) nowIdx = i; });
+    nextIdx = items.findIndex(it => toMin(it.time) > n);
+  }
+  return `<div class="card-title"><h1>Agenda</h1>${c.agendaPublishedAt ? `<span class="small muted">Last published ${esc(fmtTs(c.agendaPublishedAt))}</span>` : ''}</div>
+  <div class="subtabs" role="tablist" aria-label="Workshop day">
+    ${['day1', 'day2'].map(d => `<button role="tab" id="tab-${d}" aria-selected="${day === d}" aria-controls="agenda-list" data-act="agendaDay" data-day="${d}">${d === 'day1' ? 'Day 1' : 'Day 2'}</button>`).join('')}
+  </div>
+  <ol class="agenda" id="agenda-list" role="tabpanel" aria-labelledby="tab-${day}">
+    ${items.map((it, i) => {
+      const flag = i === nowIdx ? '<span class="flag now">Happening now</span>' : (i === nextIdx ? '<span class="flag next">Up next</span>' : '');
+      return `<li class="ag c-${catKey(it.cat)} ${i === nowIdx ? 'now' : ''} ${i === nextIdx ? 'next' : ''}" ${i === nowIdx ? 'aria-current="time"' : ''}>
+        <span class="t">${esc(it.time)}</span><div><div class="title">${esc(it.title)}${flag}</div><span class="pill cat cat-${catKey(it.cat)}">${esc(it.cat)}</span></div></li>`;
+    }).join('') || '<li class="card muted">No activities yet.</li>'}
+  </ol>`;
+}
+
+/* ---------- Day 1 (Breakout 1 | Breakout 2 | Postcards) ---------- */
+function viewDay1() {
+  const c = Store.cfg;
+  const nav = subnav('Day 1 sessions', DAY1_SUBS.map(s => ({ path: 'day1/' + s.slug, label: s.label, cur: R.sub === s.slug, locked: !c.released[s.key] })));
+  const body = R.sub === 'breakout2' ? viewB2() : R.sub === 'postcards' ? viewPostcards() : viewB1();
+  return `<p class="crumb">Day 1 / ${esc(subLabel(R.sub))}</p>${nav}${body}`;
+}
+
+/* Breakout 1 */
+function b1Draft() { const u = U(); if (!u.b1) u.b1 = { step: 0, answers: {} }; return u.b1; }
+function b1Ans(cid) { const d = b1Draft(); if (!d.answers[cid]) d.answers[cid] = { patterns: {}, causes: [], comment: '', control: '', owner: '', trigger: '' }; return d.answers[cid]; }
+function validateCase(cid) {
+  const a = b1Ans(cid); const msgs = []; const { patterns } = Store.cfg.b1;
+  const miss = patterns.filter(p => !a.patterns[p.id]).length;
+  if (miss) msgs.push(`Answer Yes or No for ${plural(miss, 'more pattern')}.`);
+  if (a.causes.length < 3) msgs.push(`Pick at least 3 root causes (you have ${a.causes.length}).`);
+  if (a.causes.length > 5) msgs.push('Pick no more than 5 root causes.');
+  if (!a.control.trim()) msgs.push('Add the 2027 control that would have prevented this.');
+  if (!a.owner) msgs.push('Choose an owner for the control.');
+  if (!a.trigger.trim()) msgs.push('Add an early-warning trigger.');
+  return msgs;
+}
+function viewB1() {
+  const gate = lockGate('b1', 'Breakout 1'); if (gate === null) return viewLocked('Breakout 1');
+  const { cases, patterns, causes } = Store.cfg.b1;
+  const head = `${gate}<h1>Breakout 1 – From Recurring Patterns to Root Causes</h1>
+    <p class="muted">Debate in your group of 2–3, then submit your own answers. Complete all ${cases.length} cases – patterns only show as recurring across the full set. Your draft saves automatically.</p>`;
+  if (U().b1Thanks) {
+    return head + `<div class="card thanks"><div class="big" aria-hidden="true">🙏</div><h2>Thank you, ${esc(me())}!</h2>
+      <p>Your answers for all ${cases.length} cases have been submitted.</p>
+      <button class="btn primary" data-act="b1Again">Submit another response</button></div>`;
+  }
+  if (!cases.length) return head + '<div class="card">No case studies configured yet.</div>';
+  const d = b1Draft(); if (d.step >= cases.length) d.step = cases.length - 1;
+  const c = cases[d.step]; const a = b1Ans(c.id);
+  const pct = Math.round((d.step + 1) / cases.length * 100);
+  const dots = cases.map((cs, i) => { const ok = !validateCase(cs.id).length; return `<li class="${i === d.step ? 'cur' : (ok ? 'done' : '')}" aria-label="Case ${i + 1}: ${esc(cs.name)}${ok ? ', complete' : ''}${i === d.step ? ', current' : ''}"></li>`; }).join('');
+  return head + `<div class="card" style="margin-bottom:14px">
+      <div class="row between small"><b>Case ${d.step + 1} of ${cases.length}</b><span class="muted">${pct}%</span></div>
+      <div class="progress" role="progressbar" aria-label="Breakout 1 progress" aria-valuemin="1" aria-valuemax="${cases.length}" aria-valuenow="${d.step + 1}"><div style="width:${pct}%"></div></div>
+      <ol class="dots">${dots}</ol></div>
+    <form data-form="b1" novalidate class="stack">
+    <section class="card" aria-labelledby="case-h"><h2 id="case-h">${esc(c.name)}</h2><p>${esc(c.summary)}</p>
+      <dl class="facts"><dt>Committed</dt><dd>${esc(c.committed)}</dd><dt>Current status</dt><dd>${esc(c.status)}</dd></dl></section>
+    <section class="card"><fieldset><legend>A. Which recurring patterns apply to this case?</legend>
+      ${patterns.map(p => `<div class="pattern" role="radiogroup" aria-labelledby="pt-${p.id}"><span class="ptxt" id="pt-${p.id}">${esc(p.text)}</span>
+        <span class="seg"><label><input type="radio" name="pat-${p.id}" value="yes" data-b1="pattern" data-pid="${p.id}" ${a.patterns[p.id] === 'yes' ? 'checked' : ''}><span class="yes">Yes</span></label><label><input type="radio" name="pat-${p.id}" value="no" data-b1="pattern" data-pid="${p.id}" ${a.patterns[p.id] === 'no' ? 'checked' : ''}><span class="no">No</span></label></span></div>`).join('')}
+    </fieldset></section>
+    <section class="card"><fieldset><legend>B. System root causes – pick your top 3 (max 5)</legend>
+      <p class="counter" id="cause-count" aria-live="polite"></p>
+      <div class="chips">${causes.map(rc => `<label class="chip"><input type="checkbox" data-b1="cause" value="${rc.id}" ${a.causes.includes(rc.id) ? 'checked' : ''}><span>${esc(rc.text)}</span></label>`).join('')}</div>
+    </fieldset></section>
+    <section class="card"><div class="field"><label for="b1-comment">C. Specific causes, evidence or a pattern not on the list <span class="muted">(optional)</span></label>
+      <textarea id="b1-comment" data-b1="comment" maxlength="600" placeholder="e.g. Barge contract still in tender when the March date was announced">${esc(a.comment)}</textarea>
+      <div id="b1-nudge" class="nudge" aria-live="polite"></div></div></section>
+    <section class="card"><h3>D. Follow-through</h3>
+      <div class="field"><label for="b1-control">Required 2027 control</label><input id="b1-control" type="text" data-b1="control" maxlength="160" value="${esc(a.control)}" placeholder="e.g. Readiness gate before committing a date"></div>
+      <div class="grid two"><div class="field"><label for="b1-owner">Owner</label><select id="b1-owner" data-b1="owner">${participantOptions(a.owner)}</select></div>
+      <div class="field"><label for="b1-trigger">Early-warning trigger</label><input id="b1-trigger" type="text" data-b1="trigger" maxlength="160" value="${esc(a.trigger)}" placeholder="e.g. Contract not awarded 12 weeks before start"></div></div>
+    </section>
+    <div id="b1-err" class="errbox" role="alert"></div>
+    <div class="wizard-nav">
+      <button type="button" class="btn" data-act="b1Back" ${d.step === 0 ? 'disabled' : ''}>← Back</button>
+      ${d.step < cases.length - 1 ? '<button type="button" class="btn primary" data-act="b1Next">Next case →</button>' : `<button type="submit" class="btn primary">Submit all ${cases.length} cases ✓</button>`}
+    </div></form>`;
+}
+function updateB1Live() {
+  const { cases } = Store.cfg.b1; const d = U().b1; if (!d || !cases[d.step]) return;
+  const a = b1Ans(cases[d.step].id);
+  const cc = $('#cause-count');
+  if (cc) {
+    const n = a.causes.length;
+    cc.textContent = n < 3 ? `${n} selected – pick ${3 - n} more` : `${n} selected ✓${n === 5 ? ' (maximum reached)' : ' – you can add up to ' + (5 - n) + ' more'}`;
+    cc.classList.toggle('ok', n >= 3);
+    $$('input[data-b1="cause"]').forEach(i => { i.disabled = !i.checked && n >= 5; });
+  }
+  const nd = $('#b1-nudge');
+  if (nd) nd.textContent = isVague(a.comment) ? '💡 Could you be more specific? Try naming what happened, when, and the evidence – e.g. "vendor quoted 32 weeks; order placed 6 weeks before start".' : '';
+}
+
+/* Breakout 2 */
+function b2Form(themeId) {
+  if (!state.b2Forms[themeId]) state.b2Forms[themeId] = { q1: '', q2: '', q3: '', actions: [{ text: '', owner: '', due: '' }], editId: null };
+  return state.b2Forms[themeId];
+}
+function viewB2() {
+  const gate = lockGate('b2', 'Breakout 2'); if (gate === null) return viewLocked('Breakout 2');
+  const c = Store.cfg;
+  let head = `${gate}<h1>Breakout 2 – 2027 Delivery Readiness</h1><p class="muted">Each member posts individually into the group form – no single scribe needed.</p>`;
+  let g;
+  if (isAdmin()) {
+    if (!state.b2Preview || !groupById(state.b2Preview)) state.b2Preview = (c.groups[0] || {}).id;
+    head += `<div class="card" style="margin-bottom:14px"><label for="b2-prev">Preview group (Admin)</label>
+      <select id="b2-prev" data-ui="b2Preview">${c.groups.map(x => `<option value="${x.id}"${x.id === state.b2Preview ? ' selected' : ''}>${esc(x.name)} – ${esc((themeSet(x.setId) || {}).name || 'no theme set')}</option>`).join('')}</select>
+      ${c.groupsPublishedAt ? '' : '<p class="hint">Groups are not published yet – participants currently see "Groups not published yet".</p>'}</div>`;
+    g = groupById(state.b2Preview);
+    if (!g) return head + '<div class="card">No groups created yet. Create them in Admin → Settings → Groups.</div>';
+  } else {
+    if (!c.groupsPublishedAt) return head + `<div class="card locked"><div class="big" aria-hidden="true">⏳</div><h2>Groups not published yet</h2><p class="muted">Your facilitator will publish the groups shortly. You'll get a banner telling you your group and themes.</p></div>`;
+    g = myGroup();
+    if (!g) return head + `<div class="card locked"><div class="big" aria-hidden="true">🙋</div><h2>You're not in a group yet</h2><p class="muted">Please check with the facilitator.</p></div>`;
+  }
+  const set = themeSet(g.setId);
+  head += `<div class="card" style="margin-bottom:14px"><div class="card-title"><h2>${esc(g.name)} · ${esc(set ? set.name : 'No theme set')}</h2></div>
+    <div class="members" aria-label="Group members">${g.members.map(m => `<span>${esc(m)}</span>`).join('')}</div></div>`;
+  if (!set) return head;
+  return head + `<div class="stack" data-tabs="b2-${g.id}" data-label="Your themes">` + set.themes.map(t => `<div data-tab="${esc(t.name)}" data-sym="${ragSym(t.rag)}" data-rag="${esc(t.rag)}" data-count="${Store.list('b2').filter(p => p.groupId === g.id && p.themeId === t.id).length}" data-sr="${esc(RAG[t.rag] || '')}">${viewB2Theme(g, t)}</div>`).join('') + '</div>';
+}
+function viewB2Theme(g, t) {
+  const f = b2Form(t.id);
+  const posts = Store.list('b2').filter(p => p.groupId === g.id && p.themeId === t.id).sort((a, b) => b.ts - a.ts);
+  const q = (k, label, ph) => `<div class="field"><label for="b2-${t.id}-${k}">${label}</label><textarea id="b2-${t.id}-${k}" data-b2="${k}" data-theme="${t.id}" maxlength="500" rows="2" placeholder="${esc(ph)}">${esc(f[k])}</textarea></div>`;
+  return `<section class="card theme-card" aria-labelledby="th-${t.id}">
+    <h2 id="th-${t.id}">${esc(t.name)}</h2>
+    <div class="briefing"><div>${ragPill(t.rag)}</div><div><b class="small">2027 readiness register</b><div>${esc(t.note)}</div></div></div>
+    <form data-form="b2" data-theme="${t.id}" data-group="${g.id}" novalidate>
+      ${f.editId ? '<p class="preview-note">✏️ Editing your post – save to update it.</p>' : ''}
+      ${q('q1', '1) What undermined delivery in 2026?', 'Short, specific points')}
+      ${q('q2', '2) What has changed so far?', 'What is already different')}
+      ${q('q3', '3) What remains exposed?', 'Risks still open for 2027')}
+      <fieldset><legend>4) What must leadership resolve now to achieve the 2027 targets?</legend>
+        <p class="hint" style="margin-top:-4px;margin-bottom:8px">Every action needs an owner and a due date.</p>
+        ${f.actions.map((a, i) => `<div class="action-row">
+          <div class="field"><label for="b2-${t.id}-a${i}">Action ${i + 1}</label><input id="b2-${t.id}-a${i}" type="text" maxlength="200" data-b2="atext" data-theme="${t.id}" data-i="${i}" value="${esc(a.text)}" placeholder="What must be resolved"></div>
+          <div class="field"><label for="b2-${t.id}-o${i}">Owner</label><select id="b2-${t.id}-o${i}" data-b2="aowner" data-theme="${t.id}" data-i="${i}">${participantOptions(a.owner)}</select></div>
+          <div class="field"><label for="b2-${t.id}-d${i}">Due date</label><input id="b2-${t.id}-d${i}" type="date" data-b2="adue" data-theme="${t.id}" data-i="${i}" value="${esc(a.due)}"></div>
+          <button type="button" class="icon-btn" data-act="b2DelAction" data-theme="${t.id}" data-i="${i}" aria-label="Remove action ${i + 1}">🗑</button>
+        </div>`).join('')}
+        <button type="button" class="btn" data-act="b2AddAction" data-theme="${t.id}">+ Add action</button>
+      </fieldset>
+      <div class="errbox" id="b2-err-${t.id}" role="alert"></div>
+      <div class="row"><button type="submit" class="btn primary">${f.editId ? 'Save changes' : 'Post to group'}</button>
+      ${f.editId ? `<button type="button" class="btn" data-act="b2Cancel" data-theme="${t.id}">Cancel edit</button>` : ''}</div>
+    </form>
+    <h3 style="margin-top:18px">Group posts (${posts.length})</h3>
+    ${posts.map(p => viewB2Post(p, true)).join('') || '<p class="muted">No posts yet – be the first.</p>'}
+  </section>`;
+}
+function viewB2Post(p, editable) {
+  return `<article class="post"><div class="meta"><b>${esc(p.author)}</b> · ${esc(fmtTs(p.ts))}${p.edited ? ' · edited' : ''}</div>
+    <dl>${p.q1 ? `<dt>Undermined delivery in 2026</dt><dd>${esc(p.q1)}</dd>` : ''}${p.q2 ? `<dt>Changed so far</dt><dd>${esc(p.q2)}</dd>` : ''}${p.q3 ? `<dt>Remains exposed</dt><dd>${esc(p.q3)}</dd>` : ''}</dl>
+    ${(p.actions || []).length ? `<table class="acts"><caption class="sr">Actions</caption><thead><tr><th scope="col">Leadership action</th><th scope="col">Owner</th><th scope="col">Due</th></tr></thead><tbody>
+      ${p.actions.map(a => `<tr><td>${esc(a.text)}</td><td>${esc(a.owner)}</td><td>${esc(fmtDate(a.due))}</td></tr>`).join('')}</tbody></table>` : ''}
+    ${editable && isMine(p) ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="b2Edit" data-id="${p.id}">✏️ Edit my post</button></div>` : ''}
+  </article>`;
+}
+
+/* Postcards */
+function pcForm() { if (!state.pcForm) state.pcForm = { name: isAdmin() ? '' : me(), behaviour: '', differently: '', need: '', editId: null }; return state.pcForm; }
+function postcardHtml(p) {
+  return `<article class="postcard"><h3>Commitment postcard</h3><p class="from">From: ${esc(p.name)}</p>
+    <dl><dt>A behaviour in my area that undermined delivery in 2026</dt><dd>${esc(p.behaviour)}</dd>
+    <dt>From Monday I will personally</dt><dd>${esc(p.differently)}</dd>
+    <dt>What I need from this team</dt><dd>${esc(p.need)}</dd></dl>
+    ${isMine(p) && !state.projector && R.top !== 'admin' ? `<button class="btn sm" style="margin-top:10px" data-act="pcEdit" data-id="${p.id}">✏️ Edit my card</button>` : ''}</article>`;
+}
+function viewPostcards() {
+  const gate = lockGate('postcards', 'Commitment postcards'); if (gate === null) return viewLocked('Commitment postcards');
+  const f = pcForm(); const cards = Store.list('postcards').slice().sort((a, b) => b.ts - a.ts);
+  return `${gate}<h1>Commitment postcards</h1><p class="muted">Write a postcard to the team. Text only – no photos, to protect privacy.</p>
+  <form data-form="pc" class="postcard" novalidate style="margin-bottom:20px">
+    <h2>${f.editId ? 'Edit your postcard' : 'My commitment'}</h2>
+    <div class="field" style="max-width:340px"><label for="pc-name">Name</label><input id="pc-name" type="text" data-pc="name" maxlength="40" value="${esc(f.name)}"></div>
+    <div class="field"><label for="pc-behaviour">One behaviour in my area that undermined delivery in 2026</label><textarea id="pc-behaviour" data-pc="behaviour" maxlength="240" rows="2">${esc(f.behaviour)}</textarea></div>
+    <div class="field"><label for="pc-differently">One thing I will personally do differently from Monday</label><textarea id="pc-differently" data-pc="differently" maxlength="240" rows="2">${esc(f.differently)}</textarea></div>
+    <div class="field"><label for="pc-need">What I need from this team to do it</label><textarea id="pc-need" data-pc="need" maxlength="240" rows="2">${esc(f.need)}</textarea></div>
+    <div id="pc-err" class="errbox" role="alert"></div>
+    <div class="row"><button class="btn primary" type="submit">${f.editId ? 'Save postcard' : 'Post my postcard'}</button>${f.editId ? '<button type="button" class="btn" data-act="pcCancel">Cancel edit</button>' : ''}</div>
+  </form>
+  <div class="row between"><h2>The wall (${cards.length})</h2><button class="btn blue" data-act="projector" data-kind="postcards">⛶ Projector view</button></div>
+  <div class="wall">${cards.map(postcardHtml).join('') || '<p class="muted">No postcards yet.</p>'}</div>`;
+}
+
+/* ---------- Day 2 ---------- */
+function noteHtml(n) {
+  const t = NOTE_TYPES.find(x => x.id === n.type) || NOTE_TYPES[0];
+  return `<div class="note n-${esc(t.id)}"><span class="ty">${esc(t.label)}</span>${esc(n.text)}<span class="by">— ${esc(n.author)}</span></div>`;
+}
+function viewDay2() {
+  const gate = lockGate('day2', 'Day 2'); if (gate === null) return viewLocked('Day 2 – Readiness challenge rooms');
+  const rooms = Store.cfg.rooms;
+  return `${gate}<h1>Day 2 – Readiness challenge rooms</h1><p class="muted">Rooms open one by one as each lead presents. Post sticky notes while a room is open.</p>
+  <div class="stack" data-tabs="d2" data-label="Challenge rooms">${rooms.map(r => {
+    const notes = Store.list('notes').filter(n => n.roomId === r.id);
+    const f = state.noteForms[r.id] || (state.noteForms[r.id] = { type: '', text: '' });
+    const canPost = r.open || isAdmin();
+    return `<section class="card room ${esc(r.rag)}" aria-labelledby="room-${r.id}" data-tab="${esc(r.name)}" data-sym="${ragSym(r.rag)}${r.open ? '' : '🔒'}" data-rag="${esc(r.rag)}" data-count="${notes.length}" data-sr="${esc(RAG[r.rag] || '')}, ${r.open ? 'open' : 'locked'}">
+      <div class="card-title"><h2 id="room-${r.id}">${esc(r.name)}</h2><div class="row">${ragPill(r.rag)}<span class="pill" style="background:${r.open ? 'var(--green-l);color:var(--green-d)' : '#E6EAEE;color:#4F5B69'}">${r.open ? '● Open' : '🔒 Locked'}</span></div></div>
+      <p class="small muted">Presenter: <b>${esc(r.presenter)}</b></p><p>${esc(r.summary)}</p>
+      ${canPost ? `${!r.open ? '<p class="preview-note">Room is locked for participants (Admin preview).</p>' : ''}
+      <form data-form="note" data-room="${r.id}" novalidate>
+        <fieldset><legend>Note type</legend><div class="chips typechips">${NOTE_TYPES.map(t => `<label class="chip"><input type="radio" name="nt-${r.id}" value="${t.id}" data-note="type" data-room="${r.id}" ${f.type === t.id ? 'checked' : ''}><span class="t-${t.id}">${t.label}</span></label>`).join('')}</div></fieldset>
+        <div class="field"><label for="note-${r.id}">Your note</label><textarea id="note-${r.id}" rows="2" maxlength="280" data-note="text" data-room="${r.id}" placeholder="Keep it short and specific">${esc(f.text)}</textarea></div>
+        <div class="errbox" id="note-err-${r.id}" role="alert"></div>
+        <div class="row"><button class="btn primary" type="submit">Post note</button><button type="button" class="btn blue" data-act="projector" data-kind="room:${r.id}">⛶ Projector view</button></div>
+      </form>
+      <h3 style="margin-top:16px">Wall (${notes.length})</h3><div data-notes="d2-${r.id}"><div class="notes">${notes.slice().sort((a, b) => b.ts - a.ts).map(noteHtml).join('') || '<p class="muted">No notes yet.</p>'}</div></div>`
+      : `<p class="muted">🔒 This room opens when ${esc(r.presenter)} presents.</p>`}
+    </section>`;
+  }).join('')}</div>`;
+}
+
+/* ---------- Results (inside Admin) ---------- */
+function donut(pct) {
+  const col = pct >= 60 ? '#B3121A' : pct >= 40 ? '#C98A00' : '#2E8A85';
+  return `<svg width="58" height="58" viewBox="0 0 42 42" role="img" aria-label="${pct}% yes"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#E6EAEE" stroke-width="6"/>
+    <circle cx="21" cy="21" r="15.9155" fill="none" stroke="${col}" stroke-width="6" stroke-dasharray="${pct} ${100 - pct}" stroke-dashoffset="25"/>
+    <text x="21" y="24.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1B2430">${pct}%</text></svg>`;
+}
+function bars(list, cls, suffix, max) {
+  const m = max || Math.max(1, ...list.map(x => x.v));
+  return `<div class="bars">${list.map((x, i) => `<div class="bar"><span>${esc(x.label)}</span><span class="track" aria-hidden="true"><span class="fill ${cls || ''}" style="display:block;width:${Math.round(x.v / m * 100)}%${cls === 'multi' ? ';background:' + BC[i % 6] : ''}"></span></span><span class="v">${x.v}${suffix || ''}</span></div>`).join('') || '<p class="muted">No data yet.</p>'}</div>`;
+}
+function placeholderCard(lines) {
+  return `<section class="card placeholder"><div class="card-title"><h2>Auto-summary</h2><span class="tag">PLACEHOLDER · future AI analysis</span></div>
+    <p class="small muted">This card will be replaced by an AI-generated synthesis. For now it shows simple computed highlights.</p><ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>`;
+}
+function resultsB1() {
+  const { patterns, cases, causes } = Store.cfg.b1; const s = b1Stats(); const resp = Store.list('b1');
+  const comments = []; resp.forEach(r => Object.values(r.answers).forEach(a => a.comment && comments.push(a.comment)));
+  const wf = wordFreq(comments); const maxF = wf.length ? wf[0][1] : 1;
+  const colors = ['#234A99', '#006B35', '#B3121A', '#8f2c09', '#145a57', '#1B2430'];
+  const rows = [];
+  resp.slice().sort((a, b) => b.ts - a.ts).forEach(r => cases.forEach(c => {
+    const a = r.answers[c.id]; if (!a) return; const yes = patterns.filter(p => a.patterns[p.id] === 'yes').length;
+    rows.push(`<tr><td>${esc(r.author)}</td><td>${esc(c.name)}</td><td data-v="${yes}">${yes} of ${patterns.length}</td><td>${esc(a.causes.map(id => (causes.find(x => x.id === id) || {}).text || id).join('; '))}</td><td>${esc(a.comment || '')}</td><td>${esc(a.control || '')}</td><td>${esc(a.owner || '')}</td><td>${esc(a.trigger || '')}</td></tr>`);
+  }));
+  return `<div class="stack" data-tabs="rb1" data-label="Breakout 1 results">
+    <div class="stack" data-tab="Overview">
+      <div class="kpis"><div class="kpi"><b>${s.n}</b>responses</div><div class="kpi"><b>${cases.length}</b>cases</div><div class="kpi"><b>${comments.length}</b>comments</div></div>
+      ${placeholderCard([s.patternRank[0] ? `Most recurring pattern: "${s.patternRank[0].label}" (${s.patternRank[0].v}% yes on average).` : 'No responses yet.', s.causeRank[0] ? `Most-selected root cause: ${s.causeRank[0].label} (${s.causeRank[0].v} selections).` : ''].filter(Boolean))}
+      <section class="card"><h2>Top recurring patterns (average % Yes across cases)</h2>${bars(s.patternRank, 'multi', '%', 100)}</section>
+      <section class="card"><h2>Most-selected root causes</h2>${bars(s.causeRank, 'multi')}</section>
+    </div>
+    <section class="card" data-tab="Patterns × cases"><h2>Patterns × cases (% answering Yes)</h2><p class="small muted">Click a case heading to rank patterns by that case. Use the search box to find a pattern.</p><div class="scroll-x"><table class="matrix dt" data-dt="b1m"><caption class="sr">Percentage of Yes answers per pattern and case</caption>
+      <thead><tr><th scope="col">Pattern</th>${cases.map(c => `<th scope="col" data-type="num">${esc(c.name)}</th>`).join('')}</tr></thead>
+      <tbody>${patterns.map(p => `<tr><th scope="row">${esc(p.text)}</th>${cases.map(c => `<td data-v="${s.matrix[p.id][c.id]}">${donut(s.matrix[p.id][c.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+    <section class="card" data-tab="Responses" data-count="${rows.length}"><h2>Individual responses</h2><div class="scroll-x"><table class="reg dt" data-dt="b1r" style="min-width:900px"><caption class="sr">Breakout 1 responses, sortable and filterable</caption>
+      <thead><tr><th scope="col" data-filter>Participant</th><th scope="col" data-filter>Case</th><th scope="col" data-type="num">Patterns Yes</th><th scope="col">Root causes</th><th scope="col">Comment</th><th scope="col">2027 control</th><th scope="col" data-filter>Owner</th><th scope="col">Early-warning trigger</th></tr></thead>
+      <tbody>${rows.join('') || '<tr><td colspan="8" class="muted">No responses yet.</td></tr>'}</tbody></table></div></section>
+    <section class="card" data-tab="Word cloud"><h2>Word cloud from comments</h2><div class="cloud" aria-label="Most frequent words in comments">${wf.map(([w, n], i) => `<span style="font-size:${(0.85 + 1.6 * n / maxF).toFixed(2)}rem;color:${colors[i % colors.length]}" title="${n}">${esc(w)}</span>`).join('') || '<p class="muted">No comments yet.</p>'}</div></section>
+  </div>`;
+}
+function resultsB2() {
+  const acts = allActions().sort((a, b) => String(a.due || '').localeCompare(String(b.due || '')));
+  const per = {}; acts.forEach(a => per[a.owner] = (per[a.owner] || 0) + 1);
+  const perList = Object.entries(per).map(([label, v]) => ({ label, v })).sort((a, b) => b.v - a.v);
+  const posts = Store.list('b2'); const groups = Store.cfg.groups.filter(g => themeSet(g.setId));
+  return `<div class="stack" data-tabs="rb2" data-label="Breakout 2 results">
+    <div class="stack" data-tab="Overview">
+      <div class="kpis"><div class="kpi"><b>${posts.length}</b>posts</div><div class="kpi"><b>${acts.length}</b>leadership actions</div><div class="kpi"><b>${groups.length}</b>groups</div></div>
+      ${placeholderCard([`${posts.length} posts and ${acts.length} leadership actions captured.`, perList[0] ? `Most actions owned by ${perList[0].label} (${perList[0].v}).` : 'No actions yet.'])}
+      <section class="card"><h2>Actions per owner</h2>${bars(perList, 'multi')}</section>
+    </div>
+    <section class="card" data-tab="Action register" data-count="${acts.length}"><h2>Action register</h2><div class="scroll-x"><table class="reg dt" data-dt="b2reg" style="min-width:760px"><caption class="sr">Leadership actions, sortable and filterable</caption>
+      <thead><tr><th scope="col">Action</th><th scope="col" data-filter>Owner</th><th scope="col">Due date</th><th scope="col" data-filter>Theme</th><th scope="col" data-filter>Group</th><th scope="col" data-filter>Raised by</th></tr></thead>
+      <tbody>${acts.map(a => `<tr><td>${esc(a.text)}</td><td>${esc(a.owner)}</td><td data-v="${esc(a.due || '')}">${esc(fmtDate(a.due))}</td><td>${esc(a.theme)}</td><td>${esc(a.group)}</td><td>${esc(a.by)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No actions yet.</td></tr>'}</tbody></table></div></section>
+    <div data-tab="Posts by group" data-count="${posts.length}"><div class="stack" data-tabs="rb2g" data-label="Groups">${groups.map(g => {
+      const set = themeSet(g.setId);
+      return `<section class="card" data-tab="${esc(g.name)}" data-count="${posts.filter(p => p.groupId === g.id).length}"><h2>${esc(g.name)} · ${esc(set.name)}</h2>${set.themes.map(t => {
+        const ps = posts.filter(p => p.groupId === g.id && p.themeId === t.id);
+        return `<h3 style="margin-top:12px">${esc(t.name)} ${ragPill(t.rag)}</h3>${ps.map(p => viewB2Post(p, false)).join('') || '<p class="muted small">No posts.</p>'}`;
+      }).join('')}</section>`;
+    }).join('') || '<p class="muted">No groups yet.</p>'}</div></div>
+  </div>`;
+}
+function resultsDay2() {
+  const notes = Store.list('notes'), rooms = Store.cfg.rooms; const tl = n => (NOTE_TYPES.find(x => x.id === n.type) || NOTE_TYPES[0]).label;
+  const sum = rooms.map(r => { const ns = notes.filter(n => n.roomId === r.id); return `<tr><th scope="row">${esc(r.name)}</th><td>${esc(r.presenter)}</td><td>${esc(RAG[r.rag] || r.rag)}</td>${NOTE_TYPES.map(t => `<td>${ns.filter(n => n.type === t.id).length}</td>`).join('')}<td><b>${ns.length}</b></td></tr>`; }).join('');
+  const all = notes.slice().sort((a, b) => b.ts - a.ts).map(n => { const r = rooms.find(x => x.id === n.roomId) || {}; return `<tr><td>${esc(r.name || '')}</td><td>${esc(tl(n))}</td><td>${esc(n.text)}</td><td>${esc(n.author)}</td><td data-v="${n.ts}">${esc(fmtTs(n.ts))}</td></tr>`; }).join('');
+  return `<div class="stack" data-tabs="rd2" data-label="Day 2 results">
+    <div class="stack" data-tab="Overview" data-count="${notes.length}">
+      <div class="kpis"><div class="kpi"><b>${notes.length}</b>notes</div><div class="kpi"><b>${rooms.length}</b>rooms</div><div class="kpi"><b>${rooms.filter(r => r.open).length}</b>open rooms</div></div>
+      <section class="card"><h2>Notes per room</h2><div class="scroll-x"><table class="reg dt" data-dt="d2sum" style="min-width:640px"><caption class="sr">Notes per room, sortable and filterable</caption><thead><tr><th scope="col">Room</th><th scope="col" data-filter>Presenter</th><th scope="col" data-filter>Status</th>${NOTE_TYPES.map(t => `<th scope="col" data-type="num">${t.label}</th>`).join('')}<th scope="col" data-type="num">Total</th></tr></thead><tbody>${sum}</tbody></table></div></section>
+      <section class="card"><h2>All notes</h2><div class="scroll-x"><table class="reg dt" data-dt="d2all" style="min-width:640px"><caption class="sr">All notes, sortable and filterable</caption><thead><tr><th scope="col" data-filter>Room</th><th scope="col" data-filter>Type</th><th scope="col">Note</th><th scope="col" data-filter>Posted by</th><th scope="col" data-type="num">Posted</th></tr></thead><tbody>${all || '<tr><td colspan="5" class="muted">No notes yet.</td></tr>'}</tbody></table></div></section>
+    </div>
+    ${rooms.map(r => { const ns = notes.filter(n => n.roomId === r.id).sort((a, b) => b.ts - a.ts);
+      return `<section class="card room ${esc(r.rag)}" data-tab="${esc(r.name)}" data-sym="${ragSym(r.rag)}${r.open ? '' : '🔒'}" data-rag="${esc(r.rag)}" data-count="${ns.length}" data-sr="${esc(RAG[r.rag] || '')}"><div class="card-title"><h3>${esc(r.name)} ${ragPill(r.rag)}</h3></div><p class="small muted">Presenter: <b>${esc(r.presenter)}</b></p><p>${esc(r.summary)}</p><div data-notes="rd2-${r.id}"><div class="notes">${ns.map(noteHtml).join('') || '<p class="muted">No notes.</p>'}</div></div></section>`; }).join('')}
+  </div>`;
+}
+function resultsTitle() { return R.day === 'day2' ? 'Results / Day 2' : 'Results / Day 1 / ' + subLabel(R.sub); }
+function resultsBody() {
+  if (R.day === 'day2') return resultsDay2();
+  if (R.sub === 'breakout2') return resultsB2();
+  if (R.sub === 'postcards') return `<div class="wall">${Store.list('postcards').map(postcardHtml).join('') || '<p class="muted">No postcards yet.</p>'}</div>`;
+  return resultsB1();
+}
+function viewResults() {
+  const dayNav = subnav('Results by day', [{ path: 'admin/results/day1/breakout1', label: 'Day 1', cur: R.day === 'day1' }, { path: 'admin/results/day2', label: 'Day 2', cur: R.day === 'day2' }]);
+  const subNav = R.day === 'day1' ? subnav('Day 1 results', DAY1_SUBS.map(s => ({ path: 'admin/results/day1/' + s.slug, label: s.label, cur: R.sub === s.slug }))) : '';
+  return `${dayNav}${subNav}<div class="row between"><h2>${esc(resultsTitle())}</h2><button class="btn blue" data-act="projector" data-kind="results">⛶ Projector view</button></div>${resultsBody()}`;
+}
+
+/* ---------- Projector overlay ---------- */
+function viewProjector() {
+  const k = state.projector; let title = '', body = '';
+  if (k === 'results') { title = resultsTitle(); body = resultsBody(); }
+  else if (k === 'postcards') { title = 'Commitment postcards'; body = `<div class="wall">${Store.list('postcards').map(postcardHtml).join('')}</div>`; }
+  else if (k && k.startsWith('room:')) {
+    const r = Store.cfg.rooms.find(x => x.id === k.slice(5));
+    if (r) { title = r.name + ' – ' + r.presenter; body = `<p>${ragPill(r.rag)} ${esc(r.summary)}</p><div class="notes">${Store.list('notes').filter(n => n.roomId === r.id).map(noteHtml).join('') || '<p class="muted">No notes yet.</p>'}</div>`; }
+  }
+  return `<div class="projector" role="dialog" aria-modal="true" aria-label="${esc(title)} projector view" id="projector">
+    <div class="ptop"><h1>${esc(title)}</h1><button class="btn" data-act="closeProjector" id="proj-close">✕ Exit projector (Esc)</button></div>${body}</div>`;
+}
+
+/* ---------- Admin: Settings | Results ---------- */
+function adminStatus() {
+  const c = Store.cfg; const d = Store.db.data;
+  const rel = SECTIONS.filter(s => c.released[s.id]).length; const openRooms = c.rooms.filter(r => r.open).length;
+  const assigned = c.groups.reduce((n, g) => n + g.members.length, 0);
+  const dirtyAgenda = JSON.stringify(c.agendaDraft) !== JSON.stringify(c.agenda);
+  const pinsSet = c.participants.filter(p => Store.hasPin(p)).length;
+  return {
+    sessions: `${rel} of 4 released · ${openRooms} of ${c.rooms.length} rooms open`,
+    agenda: `${(c.agendaDraft.day1 || []).length + (c.agendaDraft.day2 || []).length} activities · ${dirtyAgenda ? 'unpublished changes' : (c.agendaPublishedAt ? 'published' : 'live (demo)')}`,
+    participants: `${c.participants.length} participants · ${pinsSet} PINs set · ${c.participants.length - pinsSet} first-time`,
+    content: `Breakout 1: ${c.b1.patterns.length} patterns · ${c.b1.cases.length} cases · ${c.b1.causes.length} root causes · Breakout 2: ${c.themeSets.length} theme sets`,
+    groups: `${c.groups.length} groups · ${assigned} assigned · ${c.groupsPublishedAt ? (c.groupsDirty ? 'changed since publish' : 'published') : 'not published'}`,
+    rooms: `${c.rooms.length} rooms · ${openRooms} open`,
+    data: `${d.b1.length + d.b2.length + d.postcards.length + d.notes.length} submissions`
+  };
+}
+function refreshAdminStatus() { const el = $('#pane-stat'); if (el && R.mode === 'settings') el.textContent = adminStatus()[R.sub]; }
+function isOpen(id) { return (Session.s.openSections || []).includes(id); }
+function acc(id, title, body) { return `<details class="acc" data-remember="${id}" ${isOpen(id) ? 'open' : ''}><summary>${title}</summary><div class="inner">${body}</div></details>`; }
+function sw(id, label, checked, attrs, stateTxt) {
+  return `<label class="switch" for="${id}"><span>${label}${stateTxt ? `<br><span class="st">${stateTxt}</span>` : ''}</span><input type="checkbox" role="switch" id="${id}" ${checked ? 'checked' : ''} ${attrs}></label>`;
+}
+function ragSelect(id, path, val) { return `<select id="${id}" data-bind="${path}">${Object.entries(RAG).map(([k, v]) => `<option value="${k}"${val === k ? ' selected' : ''}>${v}</option>`).join('')}</select>`; }
+function pane(help, body, hasAcc) {
+  const t = SETTINGS_TABS.find(x => x.slug === R.sub);
+  return `<section aria-labelledby="pane-h"><div class="row between"><div><h2 id="pane-h">${esc(t.label)}</h2><p class="stat" id="pane-stat">${esc(adminStatus()[R.sub])}</p></div>
+    ${hasAcc ? '<div class="row"><button class="btn sm" data-act="expandAll">Expand all</button><button class="btn sm" data-act="collapseAll">Collapse all</button></div>' : ''}</div>
+    <p class="help">${help}</p>${body}</section>`;
+}
+
+function viewAdmin() {
+  const main = `<nav class="maintabs" aria-label="Admin sections">
+    <a href="#/admin/settings/sessions" ${R.mode === 'settings' ? 'aria-current="page"' : ''}><span aria-hidden="true">⚙️</span> Settings</a>
+    <a href="#/admin/results/day1/breakout1" ${R.mode === 'results' ? 'aria-current="page"' : ''}><span aria-hidden="true">📊</span> Results</a></nav>`;
+  const body = R.mode === 'results' ? viewResults()
+    : subnav('Settings sections', SETTINGS_TABS.map(t => ({ path: 'admin/settings/' + t.slug, label: t.label, cur: R.sub === t.slug }))) + (SETTINGS_VIEWS[R.sub] || SETTINGS_VIEWS.sessions)();
+  return `<div class="adm"><h1>Admin</h1>${main}<p class="crumb">${R.mode === 'results' ? esc(resultsTitle()) : 'Settings / ' + esc(SETTINGS_TABS.find(t => t.slug === R.sub).label)}</p>${body}</div>`;
+}
+
+const SETTINGS_VIEWS = {
+  sessions() {
+    const c = Store.cfg;
+    const rel = s => sw('rel-' + s.id, s.label, c.released[s.id], `data-bind="released.${s.id}" data-rerender data-toastrel="${s.label}"`, c.released[s.id] ? 'Released – visible to everyone' : 'Locked');
+    return pane('Release a section and it appears for everyone at once. Open Day 2 rooms one by one as each lead presents.',
+      `<div class="card"><h3>Day 1</h3>${SECTIONS.filter(s => s.day === 1).map(rel).join('')}</div>
+       <div class="card" style="margin-top:14px"><h3>Day 2</h3>${SECTIONS.filter(s => s.day === 2).map(rel).join('')}
+         <h4 style="margin-top:14px">Challenge rooms</h4>${c.rooms.map((r, i) => sw('ro-' + r.id, esc(r.name), r.open, `data-bind="rooms.${i}.open" data-rerender data-toastroom="${esc(r.name)}"`, r.open ? 'Open for notes' : 'Locked')).join('')}</div>`);
+  },
+  agenda() {
+    const c = Store.cfg;
+    const days = ['day1', 'day2'].map(day => acc('ag-' + day, day === 'day1' ? 'Day 1 agenda' : 'Day 2 agenda',
+      sw('hl-' + day, '“Happening now / Up next” highlight', c.nowHighlight[day], `data-bind="nowHighlight.${day}"`) +
+      (c.agendaDraft[day] || []).map((it, i) => `<div class="ag-edit">
+        <div class="field"><label for="ag-${day}-t${i}">Time</label><input id="ag-${day}-t${i}" type="time" data-bind="agendaDraft.${day}.${i}.time" value="${esc(it.time)}"></div>
+        <div class="field"><label for="ag-${day}-n${i}">Title</label><input id="ag-${day}-n${i}" type="text" maxlength="100" data-bind="agendaDraft.${day}.${i}.title" value="${esc(it.title)}"></div>
+        <div class="field full"><label for="ag-${day}-c${i}">Category</label><select id="ag-${day}-c${i}" data-bind="agendaDraft.${day}.${i}.cat">${CATEGORIES.map(k => `<option${k === it.cat ? ' selected' : ''}>${k}</option>`).join('')}</select></div>
+        <button class="icon-btn" data-act="delItem" data-path="agendaDraft.${day}" data-i="${i}" data-what="activity" aria-label="Delete ${esc(it.title)}">🗑</button></div>`).join('') +
+      `<button class="btn" data-act="addAgenda" data-day="${day}">+ Add activity</button>`)).join('');
+    return pane('Edit the draft below – participants see nothing until you click "Publish &amp; notify".', days +
+      `<div class="row" style="margin-top:12px"><button class="btn primary" data-act="publishAgenda">📣 Publish &amp; notify</button><button class="btn" data-act="sortDraft">Sort by time</button><button class="btn danger" data-act="revertAgenda">Discard draft changes</button></div>`, true);
+  },
+  participants() {
+    const c = Store.cfg; const show = state.showPins;
+    const rows = c.participants.map((p, i) => {
+      const pin = (c.pins || {})[p];
+      return `<div class="pinrow"><div><b>${esc(p)}</b><br><span class="small ${pin ? 'st-set' : 'st-new'}">${pin ? 'PIN set' : 'First-time user – no PIN yet'}</span></div>
+        <div class="pv" aria-label="PIN for ${esc(p)}">${pin ? (show ? esc(pin) : '••••') : '—'}</div>
+        <form class="pf" data-form="setPin" data-name="${esc(p)}" novalidate>
+          <label class="sr" for="np-${i}">New PIN for ${esc(p)}</label>
+          <input id="np-${i}" name="pin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0000">
+          <button class="btn sm" type="submit">${pin ? 'Update' : 'Set'} PIN</button>
+          ${pin ? `<button type="button" class="btn sm danger" data-act="clearPin" data-name="${esc(p)}">Reset</button>` : ''}
+        </form></div>`;
+    }).join('');
+    return pane('Participants pick their name at sign-in. First-timers create a PIN; returning users enter it. Only Admin can view or change PINs. “Reset” makes the person a first-time user again.',
+      `<div class="card"><div class="row between"><h3 style="margin:0">Admin account</h3></div>
+        <p class="small muted">Current Admin PIN: <b class="pv">${show ? esc(c.adminPin || ADMIN_PIN) : '••••'}</b></p>
+        <form data-form="adminPin" novalidate class="row" style="align-items:flex-end">
+          <div class="field" style="margin:0"><label for="ap1">New Admin PIN</label><input id="ap1" name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>
+          <div class="field" style="margin:0"><label for="ap2">Confirm</label><input id="ap2" name="pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>
+          <button class="btn primary" type="submit">Update Admin PIN</button></form></div>
+      <div class="card" style="margin-top:14px">
+        ${sw('show-pins', 'Show PINs on screen', show, 'data-ui="showPins"', 'Turn off before projecting this page')}
+        <h3 style="margin-top:12px">User PINs (${c.participants.length})</h3>${rows}</div>
+      ${acc('plist', 'Edit participant list', `<div class="field"><label for="plist-edit">Participants – one name per line</label><textarea id="plist-edit" rows="12">${esc(c.participants.join('\n'))}</textarea>
+        <p class="hint">Format "Firstname L.". Feeds the sign-in list, group assignment and owner dropdowns. Removing or renaming someone deletes their PIN.</p></div>
+        <button class="btn primary" data-act="saveParticipants">Save participant list</button>`)}`, true);
+  },
+  content() {
+    const c = Store.cfg;
+    const listEditor = (path, arr, label, what) => arr.map((x, i) => `<div class="edit-row"><div class="field" style="margin:0"><label for="${path.replace(/\./g, '-')}-${i}">${label} ${i + 1}</label>
+      <input id="${path.replace(/\./g, '-')}-${i}" type="text" maxlength="140" data-bind="${path}.${i}.text" value="${esc(x.text)}"></div>
+      <button class="icon-btn" data-act="delItem" data-path="${path}" data-i="${i}" data-what="${what}" aria-label="Delete ${what} ${i + 1}">🗑</button></div>`).join('');
+    const b1 = acc('b1-pat', `Recurring patterns (${c.b1.patterns.length})`, listEditor('b1.patterns', c.b1.patterns, 'Pattern', 'pattern') + `<button class="btn" data-act="addSimple" data-path="b1.patterns" data-prefix="p">+ Add pattern</button>`)
+      + acc('b1-cases', `Case studies (${c.b1.cases.length})`, c.b1.cases.map((cs, i) => acc('case-' + cs.id, esc(cs.name || 'Untitled case'), `
+        <div class="field"><label for="cs-${i}-n">Name</label><input id="cs-${i}-n" type="text" maxlength="80" data-bind="b1.cases.${i}.name" value="${esc(cs.name)}"></div>
+        <div class="field"><label for="cs-${i}-s">Short summary</label><textarea id="cs-${i}-s" rows="2" maxlength="300" data-bind="b1.cases.${i}.summary">${esc(cs.summary)}</textarea></div>
+        <div class="grid two"><div class="field"><label for="cs-${i}-c">Committed</label><input id="cs-${i}-c" type="text" maxlength="80" data-bind="b1.cases.${i}.committed" value="${esc(cs.committed)}"></div>
+        <div class="field"><label for="cs-${i}-st">Current status</label><input id="cs-${i}-st" type="text" maxlength="80" data-bind="b1.cases.${i}.status" value="${esc(cs.status)}"></div></div>
+        <button class="btn danger" data-act="delItem" data-path="b1.cases" data-i="${i}" data-what="case study">Delete case</button>`)).join('') + `<button class="btn" data-act="addCase">+ Add case study</button>`)
+      + acc('b1-causes', `Root-cause options (${c.b1.causes.length})`, listEditor('b1.causes', c.b1.causes, 'Root cause', 'root cause') + `<button class="btn" data-act="addSimple" data-path="b1.causes" data-prefix="rc">+ Add root cause</button>`);
+    const b2 = c.themeSets.map((set, si) => acc('set-' + set.id, `${esc(set.name)} (${set.themes.length} themes)`, `
+      <div class="field"><label for="set-${si}-n">Theme set name</label><input id="set-${si}-n" type="text" maxlength="60" data-bind="themeSets.${si}.name" value="${esc(set.name)}"></div>
+      ${set.themes.map((t, ti) => `<div class="group-card"><div class="grid two">
+        <div class="field"><label for="th-${si}-${ti}-n">Theme name</label><input id="th-${si}-${ti}-n" type="text" maxlength="60" data-bind="themeSets.${si}.themes.${ti}.name" value="${esc(t.name)}"></div>
+        <div class="field"><label for="th-${si}-${ti}-r">Readiness status (R/A/G)</label>${ragSelect(`th-${si}-${ti}-r`, `themeSets.${si}.themes.${ti}.rag`, t.rag)}</div></div>
+        <div class="field"><label for="th-${si}-${ti}-b">Briefing note</label><textarea id="th-${si}-${ti}-b" rows="2" maxlength="300" data-bind="themeSets.${si}.themes.${ti}.note">${esc(t.note)}</textarea></div>
+        <button class="btn sm danger" data-act="delItem" data-path="themeSets.${si}.themes" data-i="${ti}" data-what="theme">Delete theme</button></div>`).join('')}
+      <div class="row"><button class="btn" data-act="addTheme" data-si="${si}">+ Add theme</button><button class="btn danger" data-act="delItem" data-path="themeSets" data-i="${si}" data-what="theme set">Delete theme set</button></div>`)).join('')
+      + `<button class="btn" data-act="addSet">+ Add theme set</button>`;
+    return pane('Breakout 1 patterns are fixed for participants – only Admin can change them. Breakout 2 themes show their R/A/G status and briefing note at the top of each group form.',
+      `<h3>Breakout 1 – Patterns, cases &amp; root causes</h3>${b1}<h3 style="margin-top:18px">Breakout 2 – Theme sets &amp; readiness briefing</h3>${b2}`, true);
+  },
+  groups() {
+    const c = Store.cfg;
+    const assignedAll = new Set(); c.groups.forEach(g => g.members.forEach(m => assignedAll.add(m)));
+    const unassigned = c.participants.filter(p => !assignedAll.has(p));
+    const cards = c.groups.map((g, gi) => {
+      const others = new Set(); c.groups.forEach(o => { if (o.id !== g.id) o.members.forEach(m => others.add(m)); });
+      return `<div class="group-card"><div class="grid two">
+        <div class="field"><label for="g-${gi}-n">Group name</label><input id="g-${gi}-n" type="text" maxlength="40" data-bind="groups.${gi}.name" data-dirty value="${esc(g.name)}"></div>
+        <div class="field"><label for="g-${gi}-s">Theme set</label><select id="g-${gi}-s" data-bind="groups.${gi}.setId" data-dirty>${c.themeSets.map(s => `<option value="${s.id}"${s.id === g.setId ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div></div>
+        <fieldset><legend>Members (${g.members.length}/${MAX_MEMBERS})</legend><div class="chips">
+        ${c.participants.map((p, pi) => { const inG = g.members.includes(p); const dis = !inG && (others.has(p) || g.members.length >= MAX_MEMBERS);
+          return `<label class="chip"><input type="checkbox" id="gm-${gi}-${pi}" data-member="${esc(p)}" data-gid="${g.id}" ${inG ? 'checked' : ''} ${dis ? 'disabled' : ''}><span>${esc(p)}</span></label>`; }).join('')}
+        </div><p class="hint">Greyed names are already in another group or the group is full.</p></fieldset>
+        <button class="btn sm danger" data-act="delGroup" data-i="${gi}">Delete ${esc(g.name)}</button></div>`;
+    }).join('');
+    return pane('Pick members per group (no one in two groups), then publish to notify everyone.', cards +
+      `<div class="row"><button class="btn" data-act="addGroup" ${c.groups.length >= MAX_GROUPS ? 'disabled' : ''}>+ Add group</button><span class="small muted">Max ${MAX_GROUPS} groups, ${MAX_MEMBERS} members each.</span></div>
+      <h3 style="margin-top:14px">Unassigned (${unassigned.length})</h3><div>${unassigned.map(u => `<span class="tag-un">${esc(u)}</span>`).join('') || '<span class="muted">Everyone is assigned.</span>'}</div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" data-act="publishGroups">📣 Publish groups &amp; notify</button></div>`);
+  },
+  rooms() {
+    const c = Store.cfg;
+    return pane('One room per challenge area on the readiness register.', c.rooms.map((r, i) => acc('room-' + r.id, `${esc(r.name)} ${r.open ? '· open' : ''}`, `
+      <div class="grid two"><div class="field"><label for="rm-${i}-n">Room name</label><input id="rm-${i}-n" type="text" maxlength="60" data-bind="rooms.${i}.name" value="${esc(r.name)}"></div>
+      <div class="field"><label for="rm-${i}-p">Presenter</label><select id="rm-${i}-p" data-bind="rooms.${i}.presenter">${participantOptions(r.presenter, 'Choose presenter…')}</select></div></div>
+      <div class="field"><label for="rm-${i}-r">Status (R/A/G)</label>${ragSelect(`rm-${i}-r`, `rooms.${i}.rag`, r.rag)}</div>
+      <div class="field"><label for="rm-${i}-s">Readiness summary</label><textarea id="rm-${i}-s" rows="2" maxlength="300" data-bind="rooms.${i}.summary">${esc(r.summary)}</textarea></div>
+      ${sw('rm-' + i + '-o', 'Room open for notes', r.open, `data-bind="rooms.${i}.open" data-rerender data-toastroom="${esc(r.name)}"`)}
+      <button class="btn danger" data-act="delItem" data-path="rooms" data-i="${i}" data-what="room">Delete room</button>`)).join('') + `<button class="btn" data-act="addRoom">+ Add room</button>`, true);
+  },
+  data() {
+    const d = Store.db.data;
+    return pane('Download submissions for Excel, or reset the demo.',
+      `<div class="kpis"><div class="kpi"><b>${d.b1.length}</b>Breakout 1 responses</div><div class="kpi"><b>${d.b2.length}</b>Breakout 2 posts</div><div class="kpi"><b>${allActions().length}</b>Breakout 2 actions</div><div class="kpi"><b>${d.postcards.length}</b>Postcards</div><div class="kpi"><b>${d.notes.length}</b>Day 2 notes</div></div>
+      <h3 style="margin-top:14px">Export to Excel (UTF-8 CSV)</h3><div class="row">
+      <button class="btn" data-act="export" data-what="b1">⬇ Breakout 1 responses</button><button class="btn" data-act="export" data-what="b2">⬇ Breakout 2 posts</button>
+      <button class="btn" data-act="export" data-what="actions">⬇ Breakout 2 actions</button><button class="btn" data-act="export" data-what="postcards">⬇ Postcards</button>
+      <button class="btn" data-act="export" data-what="notes">⬇ Day 2 posts</button></div>
+      <h3 style="margin-top:18px">Danger zone</h3><button class="btn danger solid" data-act="resetDemo">Reset to demo data</button>
+      <p class="hint">Replaces all content, submissions and PINs with the demo set (Admin PIN returns to 1234). Cannot be undone.</p>`);
+  }
+};
+
+/* =====================================================================
+   ACTIONS
+   ===================================================================== */
+function setMenu(open, focusFirst) {
+  state.menuOpen = open;
+  const d = $('.navdd'); if (!d) return;
+  d.classList.toggle('open', open); $('#day1-btn').setAttribute('aria-expanded', String(open));
+  if (open && focusFirst) { const a = $('#day1-menu a'); if (a) a.focus(); }
+}
+const ACTIONS = {
+  toggleMenu() { setMenu(!state.menuOpen, false); },
+  entryMode(el) { state.entryMode = el.dataset.mode; state.entryName = ''; render(); const f = $('#adm-pin') || $('#entry-name'); if (f) f.focus(); },
+  signout() {
+    Session.signOut();
+    Object.assign(state, { entryMode: 'participant', entryName: '', projector: null, menuOpen: false, b2Preview: null, b2Forms: {}, pcForm: null, noteForms: {} });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    render(); window.scrollTo(0, 0); const s = $('#entry-name'); if (s) s.focus();
+    toast('You have signed out');
+  },
+  dismiss(el) { const c = Store.cfg; const u = U(); if (el.dataset.what === 'agenda') u.dismissAgenda = c.agendaPublishedAt; else u.dismissGroups = c.groupsPublishedAt; Session.save(); render(); toast('Notification dismissed'); },
+  agendaDay(el) { state.agendaDay = el.dataset.day; render(); $('#tab-' + state.agendaDay).focus(); },
+  sort(el) { const k = el.dataset.key; state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : 1 }; render(); },
+  projector(el) {
+    state.projector = el.dataset.kind; render(); const p = $('#proj-close'); if (p) p.focus();
+    try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => { }); } catch (e) { }
+  },
+  closeProjector() { state.projector = null; try { if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); } catch (e) { } render(); },
+
+  /* Breakout 1 wizard */
+  b1Next() {
+    const { cases } = Store.cfg.b1; const d = b1Draft(); const errs = validateCase(cases[d.step].id);
+    if (errs.length) { showErr('b1-err', errs); return; }
+    d.step++; Session.save(); render(); window.scrollTo(0, 0); toast(`Case ${d.step} saved – on to ${cases[d.step].name}`);
+  },
+  b1Back() { const d = b1Draft(); if (d.step > 0) { d.step--; Session.save(); render(); window.scrollTo(0, 0); } },
+  b1Again() { const u = U(); u.b1Thanks = false; u.b1 = { step: 0, answers: {} }; Session.save(); render(); },
+
+  /* Breakout 2 */
+  b2AddAction(el) { const f = b2Form(el.dataset.theme); f.actions.push({ text: '', owner: '', due: '' }); render(); const n = document.getElementById(`b2-${el.dataset.theme}-a${f.actions.length - 1}`); if (n) n.focus(); },
+  b2DelAction(el) { const f = b2Form(el.dataset.theme); f.actions.splice(+el.dataset.i, 1); render(); toast('Action removed'); },
+  b2Edit(el) {
+    const p = Store.list('b2').find(x => x.id === el.dataset.id); if (!p || !isMine(p)) return;
+    state.b2Forms[p.themeId] = { q1: p.q1, q2: p.q2, q3: p.q3, actions: clone(p.actions || []), editId: p.id };
+    render(); const t = document.getElementById(`b2-${p.themeId}-q1`); if (t) { t.focus(); t.scrollIntoView({ block: 'center' }); }
+  },
+  b2Cancel(el) { delete state.b2Forms[el.dataset.theme]; render(); },
+
+  /* Postcards */
+  pcEdit(el) {
+    const p = Store.list('postcards').find(x => x.id === el.dataset.id); if (!p || !isMine(p)) return;
+    state.pcForm = { name: p.name, behaviour: p.behaviour, differently: p.differently, need: p.need, editId: p.id };
+    render(); window.scrollTo(0, 0); $('#pc-behaviour').focus();
+  },
+  pcCancel() { state.pcForm = null; render(); },
+
+  /* Admin – settings */
+  expandAll() { $$('.adm details').forEach(d => d.open = true); },
+  collapseAll() { $$('.adm details').forEach(d => d.open = false); },
+  async clearPin(el) {
+    const name = el.dataset.name;
+    if (!await askConfirm(`${name} will be treated as a first-time user and asked to create a new PIN at next sign-in.`, { title: 'Reset this PIN?', ok: 'Reset PIN', danger: true })) return;
+    Store.setPin(name, null); render(); toast(`PIN reset for ${name}`);
+  },
+  addAgenda(el) { Store.setCfg(c => c.agendaDraft[el.dataset.day].push({ id: uid('ag'), time: '17:00', title: 'New activity', cat: 'Plenary' })); render(); toast('Activity added to draft'); },
+  sortDraft() { Store.setCfg(c => { c.agendaDraft.day1 = sortAgenda(c.agendaDraft.day1); c.agendaDraft.day2 = sortAgenda(c.agendaDraft.day2); }); render(); toast('Draft sorted by time'); },
+  async revertAgenda() {
+    if (!await askConfirm('All unpublished agenda edits will be lost.', { title: 'Discard draft changes?', ok: 'Discard', danger: true })) return;
+    Store.setCfg(c => c.agendaDraft = clone(c.agenda)); render(); toast('Draft reset to the published agenda');
+  },
+  publishAgenda() {
+    const c = Store.cfg; const bad = [...c.agendaDraft.day1, ...c.agendaDraft.day2].filter(it => !it.title.trim() || toMin(it.time) == null);
+    if (bad.length) { toast(`${plural(bad.length, 'activity')} need a time and a title before publishing.`); return; }
+    Store.setCfg(c => { c.agendaDraft.day1 = sortAgenda(c.agendaDraft.day1); c.agendaDraft.day2 = sortAgenda(c.agendaDraft.day2); c.agenda = clone(c.agendaDraft); c.agendaPublishedAt = Date.now(); });
+    U().dismissAgenda = Store.cfg.agendaPublishedAt; Session.save(); render(); toast('Agenda published – everyone sees an "Agenda updated" banner');
+  },
+  saveParticipants() {
+    const seen = new Set(); const list = $('#plist-edit').value.split('\n').map(s => s.trim().replace(/\s+/g, ' ')).filter(s => s && !seen.has(s.toLowerCase()) && seen.add(s.toLowerCase()));
+    if (!list.length) { toast('The list cannot be empty.'); return; }
+    let pruned = 0;
+    Store.setCfg(c => {
+      c.participants = list;
+      Object.keys(c.pins || {}).forEach(n => { if (!list.includes(n)) delete c.pins[n]; });
+      c.groups.forEach(g => { const before = g.members.length; g.members = g.members.filter(m => list.includes(m)); pruned += before - g.members.length; if (before !== g.members.length) c.groupsDirty = true; });
+    });
+    render(); toast(`Saved ${list.length} participants${pruned ? ` · ${pruned} removed from groups` : ''}`);
+  },
+  async delItem(el) {
+    const what = el.dataset.what || 'item'; const path = el.dataset.path; const i = +el.dataset.i;
+    if (!await askConfirm('This cannot be undone.', { title: `Delete this ${what}?`, ok: 'Delete', danger: true })) return;
+    Store.setCfg(c => getPath(c, path).splice(i, 1)); render(); toast(`${what[0].toUpperCase() + what.slice(1)} deleted`);
+  },
+  addSimple(el) { Store.setCfg(c => getPath(c, el.dataset.path).push({ id: uid(el.dataset.prefix), text: 'New item – edit me' })); render(); toast('Added'); },
+  addCase() { const id = uid('c'); Store.setCfg(c => c.b1.cases.push({ id, name: 'New case', summary: '', committed: '', status: '' })); openAcc('case-' + id, 'b1-cases'); render(); toast('Case study added'); },
+  addTheme(el) { Store.setCfg(c => c.themeSets[+el.dataset.si].themes.push({ id: uid('t'), name: 'New theme', rag: 'A', note: '' })); render(); toast('Theme added'); },
+  addSet() { const id = uid('ts'); Store.setCfg(c => c.themeSets.push({ id, name: 'New theme set', themes: [] })); openAcc('set-' + id); render(); toast('Theme set added'); },
+  addGroup() {
+    const c = Store.cfg; if (c.groups.length >= MAX_GROUPS) { toast(`Maximum of ${MAX_GROUPS} groups reached.`); return; }
+    const letter = 'ABCDEFGH'.split('').find(l => !c.groups.some(g => g.name === 'Group ' + l)) || '?';
+    Store.setCfg(c => { c.groups.push({ id: uid('g'), name: 'Group ' + letter, setId: (c.themeSets[0] || {}).id || '', members: [] }); c.groupsDirty = true; }); render(); toast('Group ' + letter + ' added');
+  },
+  async delGroup(el) {
+    const i = +el.dataset.i; const g = Store.cfg.groups[i]; if (!g) return;
+    if (!await askConfirm('Its members become unassigned. Posts already made are kept.', { title: `Delete ${g.name}?`, ok: 'Delete group', danger: true })) return;
+    Store.setCfg(c => { c.groups.splice(i, 1); c.groupsDirty = true; }); render(); toast('Group deleted');
+  },
+  async publishGroups() {
+    const c = Store.cfg; if (!c.groups.length) { toast('Create at least one group first.'); return; }
+    const empty = c.groups.filter(g => !g.members.length);
+    if (empty.length && !await askConfirm(`${joinList(empty.map(g => g.name))} ${empty.length === 1 ? 'has' : 'have'} no members.`, { title: 'Publish anyway?', ok: 'Publish' })) return;
+    Store.setCfg(c => { c.groupsPublishedAt = Date.now(); c.groupsDirty = false; }); render();
+    toast(`Groups published – ${c.groups.reduce((n, g) => n + g.members.length, 0)} participants notified`);
+  },
+  addRoom() { const id = uid('r'); Store.setCfg(c => c.rooms.push({ id, name: 'New room', presenter: '', rag: 'A', summary: '', open: false })); openAcc('room-' + id); render(); toast('Room added'); },
+  export(el) { EXPORTS[el.dataset.what](); },
+  async resetDemo() {
+    if (!await askConfirm('All content, submissions and PINs will be replaced with the demo set. The Admin PIN returns to 1234. This cannot be undone.', { title: 'Reset to demo data?', ok: 'Reset everything', danger: true })) return;
+    Store.reset(); Session.s.users = {}; Session.save(); state.b2Forms = {}; state.pcForm = null; state.noteForms = {}; render(); toast('Demo data restored');
+  }
+};
+function openAcc(...ids) { Session.s.openSections = [...new Set([...(Session.s.openSections || []), ...ids])]; Session.save(); }
+
+const EXPORTS = {
+  b1() {
+    const { patterns, cases, causes } = Store.cfg.b1; const cn = id => (causes.find(c => c.id === id) || {}).text || id;
+    const rows = [['Response ID', 'Submitted', 'Submitted by', 'Case', ...patterns.map(p => p.text), 'Root causes', 'Comment', '2027 control', 'Owner', 'Early-warning trigger']];
+    Store.list('b1').forEach(r => cases.forEach(c => { const a = r.answers[c.id]; if (!a) return;
+      rows.push([r.id, new Date(r.ts).toISOString(), r.author, c.name, ...patterns.map(p => a.patterns[p.id] === 'yes' ? 'Yes' : a.patterns[p.id] === 'no' ? 'No' : ''), a.causes.map(cn).join('; '), a.comment, a.control, a.owner, a.trigger]); }));
+    downloadCsv('breakout1-responses', rows);
+  },
+  b2() {
+    const rows = [['Post ID', 'Submitted', 'Author', 'Group', 'Theme set', 'Theme', 'What undermined delivery in 2026', 'What has changed so far', 'What remains exposed', 'Number of actions']];
+    Store.list('b2').forEach(p => { const ft = findTheme(p.themeId); const g = groupById(p.groupId); rows.push([p.id, new Date(p.ts).toISOString(), p.author, g ? g.name : '', ft ? ft.set.name : '', ft ? ft.theme.name : '', p.q1, p.q2, p.q3, (p.actions || []).length]); });
+    downloadCsv('breakout2-posts', rows);
+  },
+  actions() { const rows = [['Action', 'Owner', 'Due date', 'Theme', 'Group', 'Raised by']]; allActions().forEach(a => rows.push([a.text, a.owner, a.due, a.theme, a.group, a.by])); downloadCsv('breakout2-actions', rows); },
+  postcards() { const rows = [['Name', 'Behaviour that undermined delivery in 2026', 'What I will do differently from Monday', 'What I need from this team', 'Posted by', 'Updated']]; Store.list('postcards').forEach(p => rows.push([p.name, p.behaviour, p.differently, p.need, p.author, new Date(p.ts).toISOString()])); downloadCsv('postcards', rows); },
+  notes() { const rows = [['Room', 'Presenter', 'Type', 'Note', 'Posted by', 'Posted']]; Store.list('notes').forEach(n => { const r = Store.cfg.rooms.find(x => x.id === n.roomId) || {}; rows.push([r.name || '', r.presenter || '', (NOTE_TYPES.find(t => t.id === n.type) || {}).label || n.type, n.text, n.author, new Date(n.ts).toISOString()]); }); downloadCsv('day2-notes', rows); }
+};
+
+function showErr(id, msgs) {
+  const el = document.getElementById(id); if (!el) return;
+  el.innerHTML = msgs.length ? `<b>Almost there:</b><ul style="margin:4px 0 0;padding-left:20px">${msgs.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : '';
+  if (msgs.length) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function entryErr(msg, focusSel) { const e = $('#entry-err'); if (e) e.textContent = msg; const f = focusSel && $(focusSel); if (f) { f.value = ''; f.focus(); } }
+function pinFailed(focusSel) {
+  state.fails++;
+  if (state.fails >= MAX_PIN_FAILS) {
+    state.fails = 0; state.lockUntil = Date.now() + LOCKOUT_MS; render();
+    entryErr(`Too many incorrect attempts. Please wait ${LOCKOUT_MS / 1000} seconds and try again.`);
+    setTimeout(() => { if (!Session.s.name) render(); }, LOCKOUT_MS + 100);
+    return;
+  }
+  entryErr(`That PIN doesn't match. Please try again (${MAX_PIN_FAILS - state.fails} attempts left).`, focusSel);
+}
+
+/* Form submissions */
+const FORMS = {
+  enter(f) {
+    if (Date.now() < state.lockUntil) return;
+    const name = state.entryName;
+    if (!name || !Store.cfg.participants.includes(name)) { entryErr('Please select your name from the list.', '#entry-name'); return; }
+    const pin = (f.pin && f.pin.value || '').trim();
+    if (Store.hasPin(name)) {
+      if (!isPin(pin)) { entryErr('Please enter your 4-digit PIN.', '#pin1'); return; }
+      if (!Store.checkPin(name, pin)) { pinFailed('#pin1'); return; }
+    } else {
+      const pin2 = (f.pin2 && f.pin2.value || '').trim();
+      if (!isPin(pin)) { entryErr('Your PIN must be exactly 4 digits (numbers only).', '#pin1'); return; }
+      if (pin !== pin2) { entryErr("The two PINs don't match. Please re-enter the confirmation.", '#pin2'); return; }
+      Store.setPin(name, pin);
+    }
+    state.fails = 0; Session.s.name = name; Session.s.isAdmin = false; Session.save(); state.entryName = '';
+    toast(`Welcome, ${name}!`); go('agenda');
+  },
+  admin(f) {
+    if (Date.now() < state.lockUntil) return;
+    const pin = f.pin.value.trim();
+    if (!isPin(pin)) { entryErr('Please enter the 4-digit Admin PIN.', '#adm-pin'); return; }
+    if (!Store.checkAdminPin(pin)) { pinFailed('#adm-pin'); return; }
+    state.fails = 0; Session.s.name = 'Admin'; Session.s.isAdmin = true; Session.save();
+    toast('Signed in as Admin'); go('admin/settings/sessions');
+  },
+  setPin(form) {
+    const name = form.dataset.name; const v = form.pin.value.trim();
+    if (!isPin(v)) { toast('A PIN must be exactly 4 digits.'); form.pin.focus(); return; }
+    Store.setPin(name, v); render(); toast(`PIN updated for ${name}`);
+  },
+  adminPin(form) {
+    const a = form.pin.value.trim(), b = form.pin2.value.trim();
+    if (!isPin(a)) { toast('The Admin PIN must be exactly 4 digits.'); form.pin.focus(); return; }
+    if (a !== b) { toast("The two PINs don't match."); form.pin2.value = ''; form.pin2.focus(); return; }
+    Store.setCfg(c => c.adminPin = a); render(); toast('Admin PIN updated');
+  },
+  b1() {
+    const { cases } = Store.cfg.b1; const d = b1Draft();
+    const firstBad = cases.findIndex(c => validateCase(c.id).length);
+    if (firstBad >= 0) {
+      if (firstBad !== d.step) { d.step = firstBad; Session.save(); render(); toast(`${cases[firstBad].name} still needs answers`); }
+      showErr('b1-err', validateCase(cases[firstBad].id)); return;
+    }
+    const answers = {}; cases.forEach(c => answers[c.id] = clone(d.answers[c.id]));
+    Store.add('b1', { id: uid('b1'), author: me(), ts: Date.now(), answers });
+    const u = U(); u.b1 = { step: 0, answers: {} }; u.b1Thanks = true; Session.save(); render(); window.scrollTo(0, 0); toast('Breakout 1 submitted – thank you!');
+  },
+  b2(form) {
+    const tid = form.dataset.theme, gid = form.dataset.group; const f = b2Form(tid); const errs = [];
+    const acts = f.actions.filter(a => a.text.trim() || a.owner || a.due);
+    acts.forEach((a, i) => { const miss = []; if (!a.text.trim()) miss.push('action text'); if (!a.owner) miss.push('an owner'); if (!a.due) miss.push('a due date'); if (miss.length) errs.push(`Action ${i + 1} needs ${joinList(miss)}.`); });
+    if (!f.q1.trim() && !f.q2.trim() && !f.q3.trim() && !acts.length) errs.push('Add at least one answer or one action before posting.');
+    if (errs.length) { showErr('b2-err-' + tid, errs); return; }
+    const payload = { q1: f.q1.trim(), q2: f.q2.trim(), q3: f.q3.trim(), actions: acts.map(a => ({ text: a.text.trim(), owner: a.owner, due: a.due })) };
+    if (f.editId) { Store.update('b2', f.editId, Object.assign(payload, { edited: true })); toast('Your post was updated'); }
+    else { Store.add('b2', Object.assign({ id: uid('b2'), groupId: gid, themeId: tid, author: me(), ts: Date.now() }, payload)); toast('Posted to your group'); }
+    delete state.b2Forms[tid]; render();
+  },
+  pc() {
+    const f = pcForm(); const miss = [];
+    if (!f.name.trim()) miss.push('Add your name.'); if (!f.behaviour.trim()) miss.push('Describe one behaviour that undermined delivery.');
+    if (!f.differently.trim()) miss.push('Say what you will do differently from Monday.'); if (!f.need.trim()) miss.push('Say what you need from the team.');
+    if (miss.length) { showErr('pc-err', miss); return; }
+    const payload = { name: f.name.trim(), behaviour: f.behaviour.trim(), differently: f.differently.trim(), need: f.need.trim(), ts: Date.now() };
+    if (f.editId) { Store.update('postcards', f.editId, payload); toast('Postcard updated'); }
+    else { Store.add('postcards', Object.assign({ id: uid('pc'), author: me() }, payload)); toast('Postcard pinned to the wall'); }
+    state.pcForm = null; render();
+  },
+  note(form) {
+    const rid = form.dataset.room; const f = state.noteForms[rid] || {}; const r = Store.cfg.rooms.find(x => x.id === rid);
+    if (!r || (!r.open && !isAdmin())) { toast('This room is closed now.'); render(); return; }
+    const errs = []; if (!f.type) errs.push('Choose a note type.'); if (!String(f.text || '').trim()) errs.push('Write your note.');
+    if (errs.length) { showErr('note-err-' + rid, errs); return; }
+    Store.add('notes', { id: uid('n'), roomId: rid, type: f.type, text: f.text.trim(), author: me(), ts: Date.now() });
+    state.noteForms[rid] = { type: f.type, text: '' }; render(); toast('Note posted');
+  }
+};
+
+/* Field-level input handling (keeps drafts in state so re-renders never lose typing) */
+function onField(e) {
+  const el = e.target; const ds = el.dataset || {};
+  const isToggle = el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT';
+  if (isToggle && e.type === 'input') return;
+  if (ds.ui === 'entryName') {
+    state.entryName = el.value; render();
+    const p = $('#pin1'); if (p) p.focus(); return;
+  }
+  if (ds.ui === 'showPins') { state.showPins = el.checked; render(); return; }
+  if (ds.bind !== undefined) {
+    const v = el.type === 'checkbox' ? el.checked : el.value;
+    Store.setCfg(c => { setPath(c, ds.bind, v); if (ds.dirty !== undefined && c.groupsPublishedAt) c.groupsDirty = true; });
+    refreshAdminStatus();
+    if (ds.toastrel) toast(`${ds.toastrel} ${v ? 'released to everyone' : 'locked'}`);
+    if (ds.toastroom) toast(`${ds.toastroom} room ${v ? 'opened' : 'closed'}`);
+    if (ds.rerender !== undefined) render();
+    return;
+  }
+  if (ds.b1) {
+    const { cases } = Store.cfg.b1; const a = b1Ans(cases[b1Draft().step].id);
+    if (ds.b1 === 'pattern') a.patterns[ds.pid] = el.value;
+    else if (ds.b1 === 'cause') {
+      if (el.checked) { if (a.causes.length >= 5) { el.checked = false; toast('Maximum 5 root causes – untick one first.'); return; } a.causes.push(el.value); }
+      else a.causes = a.causes.filter(x => x !== el.value);
+    } else a[ds.b1] = el.value;
+    Session.save(); updateB1Live(); return;
+  }
+  if (ds.b2) { const f = b2Form(ds.theme); const map = { atext: 'text', aowner: 'owner', adue: 'due' }; if (map[ds.b2]) f.actions[+ds.i][map[ds.b2]] = el.value; else f[ds.b2] = el.value; return; }
+  if (ds.pc) { pcForm()[ds.pc] = el.value; return; }
+  if (ds.note) { const f = state.noteForms[ds.room] || (state.noteForms[ds.room] = { type: '', text: '' }); f[ds.note] = el.value; return; }
+  if (ds.ui === 'b2Preview' && e.type === 'change') { state.b2Preview = el.value; render(); return; }
+  if (ds.member !== undefined && e.type === 'change') {
+    const name = ds.member;
+    Store.setCfg(c => {
+      const g = c.groups.find(x => x.id === ds.gid); if (!g) return;
+      if (el.checked) {
+        if (c.groups.some(o => o.id !== g.id && o.members.includes(name))) { toast(`${name} is already in another group.`); return; }
+        if (g.members.length >= MAX_MEMBERS) { toast(`${g.name} is full (${MAX_MEMBERS} max).`); return; }
+        g.members.push(name);
+      } else g.members = g.members.filter(m => m !== name);
+      if (c.groupsPublishedAt) c.groupsDirty = true;
+    });
+    render();
+  }
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+document.addEventListener('click', e => {
+  if (e.target.closest('#modal-root')) return;
+  if (state.menuOpen && !e.target.closest('.navdd')) setMenu(false);
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const fn = ACTIONS[el.dataset.act];
+  if (fn) {
+    e.preventDefault();
+    try { const r = fn(el, e); if (r && r.catch) r.catch(err => { console.warn(err); toast('Something went wrong – please try again.'); }); }
+    catch (err) { console.warn(err); toast('Something went wrong – please try again.'); }
+  }
+});
+document.addEventListener('submit', e => { const fn = FORMS[e.target.dataset.form]; if (fn) { e.preventDefault(); fn(e.target); } });
+document.addEventListener('input', onField);
+document.addEventListener('change', onField);
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.dataset || !d.dataset.remember) return;
+  const set = new Set(Session.s.openSections || []); d.open ? set.add(d.dataset.remember) : set.delete(d.dataset.remember);
+  Session.s.openSections = Array.from(set); Session.save();
+}, true);
+document.addEventListener('keydown', e => {
+  if (modalOpen()) return;
+  if (e.key === 'Escape') {
+    if (state.menuOpen) { setMenu(false); $('#day1-btn').focus(); return; }
+    if (state.projector) { ACTIONS.closeProjector(); return; }
+  }
+  // Day 1 dropdown keyboard support
+  const inDd = e.target.closest && e.target.closest('.navdd');
+  if (inDd && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    e.preventDefault();
+    const items = $$('#day1-menu a');
+    if (e.target.id === 'day1-btn') { setMenu(true); (e.key === 'ArrowDown' ? items[0] : items[items.length - 1]).focus(); return; }
+    const i = items.indexOf(e.target); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); return;
+  }
+  // Arrow keys between role=tab buttons
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.getAttribute && e.target.getAttribute('role') === 'tab') {
+    const tabs = $$('[role="tab"]', e.target.parentElement); const i = tabs.indexOf(e.target);
+    const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; n.focus(); n.click();
+  }
+});
+document.addEventListener('focusout', e => {
+  const dd = e.target.closest && e.target.closest('.navdd');
+  if (dd && state.menuOpen && !(e.relatedTarget && dd.contains(e.relatedTarget))) setMenu(false);
+});
+window.addEventListener('hashchange', () => {
+  state.menuOpen = false; state.projector = null;
+  render(); window.scrollTo(0, 0);
+  const m = $('#main'); if (m && Session.s.name) m.focus({ preventScroll: true });
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && state.projector) { state.projector = null; render(); } });
+/* Live sync: another tab/window on this device changed data (a real backend would push or poll here) */
+window.addEventListener('storage', e => {
+  if (e.key !== STORAGE_KEY && e.key !== SESSION_KEY) return;
+  Store.load(); Session.load();
+  if (modalOpen() || state.menuOpen) return;
+  if (!Session.s.name || !isTyping()) render();
+});
+/* Refresh "Happening now" every minute */
+setInterval(() => { if (Session.s.name && !isTyping() && !modalOpen() && !state.menuOpen) { Store.load(); render(); } }, 60000);
+
+/* Boot */
+
+/* =====================================================================
+   ENHANCEMENTS – tabs & sub-tabs, sortable/filterable tables, note filters
+   ---------------------------------------------------------------------
+   Progressive, DOM-level: views mark containers with data-tabs (panels
+   carry data-tab), tables with class "dt" + data-dt, note walls with
+   data-notes. enhance() runs after every render and restores the user's
+   selected tab, sort order, search text and filters from UI.
+   ===================================================================== */
+const UI = { tab: {}, tbl: {}, nf: {} };
+const BC = ['#008A45', '#234A99', '#F05A28', '#50B7B2', '#FFB719', '#54AF3A'];
+const ragSym = r => r === 'R' ? '●' : r === 'A' ? '▲' : '■';
+function enhance(root) {
+  root.querySelectorAll('[data-tabs]').forEach(buildTabs);
+  root.querySelectorAll('table.dt').forEach(buildTable);
+  root.querySelectorAll('[data-notes]').forEach(buildNotes);
+}
+function buildTabs(c) {
+  const id = c.dataset.tabs, ps = Array.from(c.children).filter(x => x.dataset && x.dataset.tab !== undefined);
+  if (!ps.length) return;
+  const pre = c.closest('#projector') ? 'p-' : '';
+  const bar = document.createElement('div'); bar.className = 'vtabs'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', c.dataset.label || 'Sections');
+  ps.forEach((p, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'vt'; b.id = 'vt-' + pre + id + '-' + i; b.setAttribute('role', 'tab'); b.dataset.i = i;
+    if (p.dataset.rag) b.dataset.rag = p.dataset.rag;
+    b.innerHTML = (p.dataset.sym ? `<span class="sym" aria-hidden="true">${p.dataset.sym}</span>` : '') + `<span>${esc(p.dataset.tab)}</span>` +
+      (p.dataset.count !== undefined ? `<span class="cnt">${esc(p.dataset.count)}</span>` : '') + (p.dataset.sr ? `<span class="sr">(${esc(p.dataset.sr)})</span>` : '');
+    p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); bar.appendChild(b);
+  });
+  c.insertBefore(bar, ps[0]); bar._ps = ps;
+  let k = ps.findIndex(p => p.dataset.tab === UI.tab[id]); if (k < 0) k = 0; showTab(bar, k);
+}
+function showTab(bar, k) {
+  bar._ps.forEach((p, i) => { p.hidden = i !== k; });
+  Array.from(bar.children).forEach((b, i) => { b.setAttribute('aria-selected', i === k); b.tabIndex = i === k ? 0 : -1; });
+  UI.tab[bar.parentNode.dataset.tabs] = bar._ps[k].dataset.tab;
+}
+const cellVal = (r, i) => { const c = r.cells[i]; return c ? (c.dataset.v !== undefined ? c.dataset.v : c.textContent.trim()) : ''; };
+const cellTxt = (r, i) => { const c = r.cells[i]; return c ? c.textContent.trim() : ''; };
+function buildTable(t) {
+  const id = t.dataset.dt, st = UI.tbl[id] || (UI.tbl[id] = { q: '', s: -1, d: 1, f: {} });
+  const hs = Array.from(t.tHead.rows[0].cells), tb = t.tBodies[0], rows = Array.from(tb.rows).filter(r => !r.querySelector('td[colspan]'));
+  if (!rows.length) return;
+  const pre = t.closest('#projector') ? 'p-' : '', lab = hs.map(h => h.textContent.trim());
+  hs.forEach((th, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dt-sort'; b.dataset.i = i; b.innerHTML = esc(lab[i]) + ' <span class="arr" aria-hidden="true">↕</span>'; th.textContent = ''; th.appendChild(b); });
+  const fi = hs.map((h, i) => h.dataset.filter !== undefined ? i : -1).filter(i => i >= 0);
+  const bar = document.createElement('div'); bar.className = 'dt-bar'; bar._t = t;
+  bar.innerHTML = `<input id="dtq-${pre}${id}" class="dt-q" type="search" placeholder="Search this table…" aria-label="Search this table" value="${esc(st.q)}">` +
+    fi.map(i => { const vals = Array.from(new Set(rows.map(r => cellTxt(r, i)).filter(Boolean))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      return `<select class="dt-f" data-i="${i}" aria-label="Filter by ${esc(lab[i])}"><option value="">All ${esc(lab[i].toLowerCase())}</option>${vals.map(v => `<option${st.f[i] === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`; }).join('') +
+    `<button type="button" class="btn sm ghost dt-clear">Clear</button><span class="dt-count" role="status" aria-live="polite"></span>`;
+  const host = t.closest('.scroll-x') || t; host.parentNode.insertBefore(bar, host);
+  t._rows = rows; t._hs = hs; t._bar = bar; applyTable(t);
+}
+function applyTable(t) {
+  const st = UI.tbl[t.dataset.dt], tb = t.tBodies[0], q = st.q.toLowerCase(); let shown = 0;
+  const list = t._rows.slice();
+  if (st.s >= 0) { const num = t._hs[st.s].dataset.type === 'num';
+    list.sort((a, b) => { const x = cellVal(a, st.s), y = cellVal(b, st.s); return (num ? (parseFloat(x) || 0) - (parseFloat(y) || 0) : x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' })) * st.d; }); }
+  list.forEach(r => { tb.appendChild(r); const ok = (!q || r.textContent.toLowerCase().includes(q)) && Object.keys(st.f).every(i => !st.f[i] || cellTxt(r, +i) === st.f[i]); r.hidden = !ok; if (ok) shown++; });
+  let em = tb.querySelector('.dt-empty'); if (!em) { em = tb.insertRow(); em.className = 'dt-empty'; em.innerHTML = `<td colspan="${t._hs.length}" class="muted">No rows match your search or filters.</td>`; }
+  tb.appendChild(em); em.hidden = shown > 0;
+  t._hs.forEach((th, i) => { th.setAttribute('aria-sort', i === st.s ? (st.d > 0 ? 'ascending' : 'descending') : 'none'); th.querySelector('.arr').textContent = i === st.s ? (st.d > 0 ? '▲' : '▼') : '↕'; });
+  t._bar.querySelector('.dt-count').textContent = `Showing ${shown} of ${t._rows.length}`;
+}
+function buildNotes(c) {
+  const id = c.dataset.notes, st = UI.nf[id] || (UI.nf[id] = { q: '', t: '' }), g = c.querySelector('.notes');
+  if (!g || !g.querySelector('.note')) return;
+  const bar = document.createElement('div'); bar.className = 'dt-bar'; bar._g = g; bar._id = id;
+  bar.innerHTML = `<input class="nf-q" type="search" placeholder="Search notes…" aria-label="Search notes" value="${esc(st.q)}"><select class="nf-t" aria-label="Filter notes by type"><option value="">All types</option>${NOTE_TYPES.map(t => `<option value="${t.id}"${st.t === t.id ? ' selected' : ''}>${t.label}</option>`).join('')}</select><span class="dt-count" role="status" aria-live="polite"></span>`;
+  c.insertBefore(bar, g); applyNotes(bar);
+}
+function applyNotes(bar) {
+  const st = UI.nf[bar._id], q = st.q.toLowerCase(); let n = 0; const all = bar._g.querySelectorAll('.note');
+  all.forEach(el => { const ok = (!st.t || el.classList.contains('n-' + st.t)) && (!q || el.textContent.toLowerCase().includes(q)); el.hidden = !ok; if (ok) n++; });
+  bar.querySelector('.dt-count').textContent = `Showing ${n} of ${all.length} notes`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.vt,.dt-sort,.dt-clear'); if (!b) return;
+  if (b.classList.contains('vt')) { showTab(b.parentNode, +b.dataset.i); return; }
+  if (b.classList.contains('dt-sort')) { const t = b.closest('table'), st = UI.tbl[t.dataset.dt], i = +b.dataset.i; st.d = st.s === i ? -st.d : 1; st.s = i; applyTable(t); return; }
+  const bar = b.closest('.dt-bar'), st = UI.tbl[bar._t.dataset.dt]; st.q = ''; st.f = {}; st.s = -1; st.d = 1;
+  bar.querySelector('.dt-q').value = ''; bar.querySelectorAll('.dt-f').forEach(s => { s.value = ''; }); applyTable(bar._t);
+});
+document.addEventListener('input', e => {
+  const el = e.target, bar = el.closest && el.closest('.dt-bar'); if (!bar) return;
+  if (el.classList.contains('dt-q')) { UI.tbl[bar._t.dataset.dt].q = el.value; applyTable(bar._t); }
+  else if (el.classList.contains('nf-q')) { UI.nf[bar._id].q = el.value; applyNotes(bar); }
+});
+document.addEventListener('change', e => {
+  const el = e.target, bar = el.closest && el.closest('.dt-bar'); if (!bar) return;
+  if (el.classList.contains('dt-f')) { UI.tbl[bar._t.dataset.dt].f[el.dataset.i] = el.value; applyTable(bar._t); }
+  else if (el.classList.contains('nf-t')) { UI.nf[bar._id].t = el.value; applyNotes(bar); }
+});
+document.addEventListener('keydown', e => {
+  const b = e.target.closest && e.target.closest('.vt'); if (!b || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const bs = Array.from(b.parentNode.children), i = bs.indexOf(b);
+  const n = e.key === 'Home' ? 0 : e.key === 'End' ? bs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length;
+  e.preventDefault(); showTab(b.parentNode, n); bs[n].focus();
+});
+
+Store.load(); Session.load(); render();
+
+</script>
+</body>
+</html>
