@@ -475,7 +475,7 @@ export function GroupsPane() {
       <Flex wrap="wrap" gap={1}>
         {unassigned.length ? unassigned.map((u) => (
           <Box as="span" key={u} bg="brand.amberL" border="1px solid" borderColor="#d7a000" borderRadius="full" px={2.5} py="3px" m="3px" fontSize="sm">{u}</Box>
-        )) : <Text color="brand.muted">Everyone is assigned.</Text>}
+        )) : <Text color="brand.muted">{cfg.participants.length ? 'Everyone is assigned.' : 'No participants yet. Add them under Participants & PINs.'}</Text>}
       </Flex>
       <Button variant="primary" mt={4} onClick={async () => {
         if (!cfg.groups.length) { toast('Create at least one group first.'); return; }
@@ -542,14 +542,14 @@ export function RoomsPane() {
 }
 
 export function DataPane() {
-  const { cfg, data, confirm, resetDemo, toast } = useApp();
+  const { cfg, data, toast } = useApp();
   const acts = allActions(cfg, data.b2);
   function exp(what) {
     const result = runExport(what, cfg, data);
     toast(`Exported ${result.count} rows to ${result.name}.csv`);
   }
   return (
-    <Pane slug="data" help="Download submissions for Excel, or reset the demo.">
+    <Pane slug="data" help="Download submissions for Excel. Everyone's answers are stored in Firestore and update live.">
       <KpiGrid items={[
         { value: data.b1.length, label: 'Breakout 1 responses' },
         { value: data.b2.length, label: 'Breakout 2 posts' },
@@ -566,17 +566,6 @@ export function DataPane() {
         <Button onClick={() => exp('postcards')}>⬇ Postcards</Button>
         <Button onClick={() => exp('notes')}>⬇ Day 2 posts</Button>
       </Flex>
-      <Heading as="h3" size="sm" mt={5} mb={2}>Danger zone</Heading>
-      <Button variant="dangerSolid" onClick={async () => {
-        const ok = await confirm('All content, submissions and PINs will be replaced with the demo set. The Admin PIN returns to 1234. This cannot be undone.', { title: 'Reset to demo data?', ok: 'Reset everything', danger: true });
-        if (!ok) return;
-        resetDemo();
-        toast('Demo data restored');
-      }}
-      >
-        Reset to demo data
-      </Button>
-      <Hint>Replaces all content, submissions and PINs with the demo set (Admin PIN returns to 1234). Cannot be undone.</Hint>
     </Pane>
   );
 }

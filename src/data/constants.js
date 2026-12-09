@@ -1,6 +1,4 @@
-export const STORAGE_KEY = 'workshopCompanion.data.v2';
 export const SESSION_KEY = 'workshopCompanion.session.v2';
-export const SCHEMA_VERSION = 2;
 export const ADMIN_PIN = '1234';
 export const MAX_GROUPS = 5;
 export const MAX_MEMBERS = 5;

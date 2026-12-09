@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { Flex, Spinner } from '@chakra-ui/react';
+import { Flex, Spinner, Text } from '@chakra-ui/react';
 import { useApp } from './context/AppContext';
 import Shell from './components/Shell';
 import Entry from './components/Entry';
@@ -40,8 +40,15 @@ function SignedInApp() {
 }
 
 export default function App() {
-  const { session, db } = useApp();
+  const { session, db, dbError } = useApp();
   const location = useLocation();
+  if (dbError && !db) {
+    return (
+      <Flex minH="100vh" align="center" justify="center" p={6}>
+        <Text maxW="420px" textAlign="center">{dbError}</Text>
+      </Flex>
+    );
+  }
   if (!db) {
     return (
       <Flex minH="100vh" align="center" justify="center">

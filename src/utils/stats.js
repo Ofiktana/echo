@@ -69,7 +69,7 @@ export function adminStatus(db) {
   const pinsSet = c.participants.filter((p) => !!(c.pins || {})[p]).length;
   return {
     sessions: `${rel} of 4 released · ${openRooms} of ${c.rooms.length} rooms open`,
-    agenda: `${(c.agendaDraft.day1 || []).length + (c.agendaDraft.day2 || []).length} activities · ${dirtyAgenda ? 'unpublished changes' : (c.agendaPublishedAt ? 'published' : 'live (demo)')}`,
+    agenda: `${(c.agendaDraft.day1 || []).length + (c.agendaDraft.day2 || []).length} activities · ${dirtyAgenda ? 'unpublished changes' : (c.agendaPublishedAt ? 'published' : 'not published')}`,
     participants: `${c.participants.length} participants · ${pinsSet} PINs set · ${c.participants.length - pinsSet} first-time`,
     content: `Breakout 1: ${c.b1.patterns.length} patterns · ${c.b1.cases.length} cases · ${c.b1.causes.length} root causes · Breakout 2: ${c.themeSets.length} theme sets`,
     groups: `${c.groups.length} groups · ${assigned} assigned · ${c.groupsPublishedAt ? (c.groupsDirty ? 'changed since publish' : 'published') : 'not published'}`,

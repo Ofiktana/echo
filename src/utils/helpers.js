@@ -1,4 +1,4 @@
-import { VAGUE_PHRASES } from '../data/constants';
+import { VAGUE_PHRASES } from '../data/constants.js';
 
 export function uid(p) {
   return (p || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
