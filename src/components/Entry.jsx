@@ -149,9 +149,9 @@ export default function Entry() {
                 <FormControl mb={3}>
                   <FormLabel htmlFor="adm-pin">Admin PIN</FormLabel>
                   <Input id="adm-pin" className="pin" type="password" inputMode="numeric" pattern="[0-9]*" maxLength={4} autoComplete="off" value={pin} onChange={(e) => setPinValue(e.target.value)} letterSpacing="0.4em" fontSize="xl" maxW="180px" required aria-describedby="adm-hint" />
-                  <Text id="adm-hint" fontSize="sm" color="brand.muted" mt={1}>
+                  {/* <Text id="adm-hint" fontSize="sm" color="brand.muted" mt={1}>
                     4 digits.{(cfg.adminPin || ADMIN_PIN) === ADMIN_PIN ? ' Demo PIN: 1234.' : ''}
-                  </Text>
+                  </Text> */}
                 </FormControl>
                 <Text id="entry-err" color="brand.redD" fontWeight="700" fontSize="sm" role="alert" minH={error ? 'auto' : 0}>{error}</Text>
                 <Button type="submit" variant="primary" w="full" mt={2} isDisabled={locked}>Sign in as Admin</Button>

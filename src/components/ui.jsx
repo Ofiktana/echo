@@ -176,9 +176,12 @@ export function SwitchRow({ id, label, hint, isChecked, onChange }) {
 }
 
 export function PersonSelect({ id, value, onChange, emptyLabel = 'Choose a person…', people }) {
+  const current = value || '';
+  const listed = people.includes(current);
   return (
-    <Select id={id} value={value || ''} onChange={onChange} bg="white">
+    <Select id={id} value={current} onChange={onChange} bg="white">
       <option value="">{emptyLabel}</option>
+      {current && !listed ? <option value={current}>{current}</option> : null}
       {people.map((p) => <option key={p} value={p}>{p}</option>)}
     </Select>
   );
