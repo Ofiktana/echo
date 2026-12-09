@@ -6,7 +6,7 @@ import {
   UnorderedList, ListItem, VisuallyHidden,
 } from '@chakra-ui/react';
 import { Link as RouterLink } from 'react-router-dom';
-import { BAR_COLORS, CAT_STYLES, NOTE_STYLES, NOTE_TYPES, RAG } from '../data/constants';
+import { BAR_COLORS, CAT_STYLES, NOTE_STYLES, NOTE_TYPES } from '../data/constants';
 import { useApp } from '../context/AppContext';
 
 export function EchoMark({ size = 36, title }) {
@@ -110,20 +110,6 @@ export function LockedCard({ title, children, icon = '🔒' }) {
       <Text color="brand.muted" mb={4}>{children}</Text>
       <Button as={RouterLink} to="/agenda">See the agenda</Button>
     </Panel>
-  );
-}
-
-export function RagPill({ rag }) {
-  const map = {
-    R: { bg: 'brand.redD', color: 'white', mark: '●' },
-    A: { bg: 'brand.amber', color: '#1b1b1b', mark: '▲' },
-    G: { bg: 'brand.green', color: 'white', mark: '■' },
-  };
-  const s = map[rag] || { bg: 'gray.200', color: 'brand.ink', mark: '' };
-  return (
-    <Box as="span" display="inline-flex" alignItems="center" gap={1.5} borderRadius="full" px={2.5} py="3px" fontSize="xs" fontWeight="800" whiteSpace="nowrap" bg={s.bg} color={s.color}>
-      {s.mark} {RAG[rag] || rag}
-    </Box>
   );
 }
 
@@ -313,7 +299,6 @@ export function SectionTabs({ id, label, tabs }) {
       <Flex role="tablist" aria-label={label} gap={1.5} overflowX="auto" borderBottom="2px solid" borderColor="brand.line" mb={4}>
         {tabs.map((t, i) => {
           const selected = i === safe;
-          const symColor = t.rag === 'R' ? 'brand.redD' : t.rag === 'A' ? '#9a6a00' : t.rag === 'G' ? 'brand.greenD' : 'inherit';
           return (
             <Button
               key={t.key || t.label}
@@ -337,7 +322,7 @@ export function SectionTabs({ id, label, tabs }) {
               onKeyDown={(e) => onKey(e, i)}
               _hover={{ bg: 'brand.greenL', color: 'brand.greenD' }}
             >
-              {t.sym ? <Box as="span" aria-hidden="true" color={symColor} fontSize="sm">{t.sym}</Box> : null}
+              {t.sym ? <Box as="span" aria-hidden="true" fontSize="sm">{t.sym}</Box> : null}
               <Box as="span">{t.label}</Box>
               {t.count !== undefined ? (
                 <Box as="span" bg={selected ? 'brand.green' : 'brand.blueL'} color={selected ? 'white' : 'brand.blue'} borderRadius="full" px={2} fontSize="xs">{t.count}</Box>

@@ -73,10 +73,6 @@ export function joinList(a) {
   return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 }
 
-export function ragSym(r) {
-  return r === 'R' ? '●' : r === 'A' ? '▲' : '■';
-}
-
 export function isTyping() {
   const a = document.activeElement;
   return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.type !== 'radio');

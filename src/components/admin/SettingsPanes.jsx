@@ -3,7 +3,7 @@ import {
   Box, Button, Flex, FormControl, FormLabel, Grid, Heading, IconButton, Input, Select, Text, Textarea, VisuallyHidden,
 } from '@chakra-ui/react';
 import { LuTrash2 } from 'react-icons/lu';
-import { CATEGORIES, MAX_GROUPS, MAX_MEMBERS, RAG, SECTIONS } from '../../data/constants';
+import { CATEGORIES, MAX_GROUPS, MAX_MEMBERS, SECTIONS } from '../../data/constants';
 import { useApp } from '../../context/AppContext';
 import { useBind } from '../../hooks/useBind';
 import { getPath, isPin, joinList, plural, sortAgenda, toMin, uid } from '../../utils/helpers';
@@ -40,15 +40,6 @@ function labelFor(slug) {
     groups: 'Groups', rooms: 'Day 2 rooms', data: 'Data & export',
   };
   return map[slug] || slug;
-}
-
-function RagSelect({ id, path }) {
-  const { value, change } = useBind();
-  return (
-    <Select id={id} value={value(path)} onChange={change(path)} bg="white">
-      {Object.entries(RAG).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-    </Select>
-  );
 }
 
 export function SessionsPane() {
@@ -315,7 +306,7 @@ export function ContentPane() {
   }
 
   return (
-    <Pane slug="content" accordion help="Breakout 1 patterns are fixed for participants – only Admin can change them. Breakout 2 themes show their R/A/G status and briefing note at the top of each group form.">
+    <Pane slug="content" accordion help="Breakout 1 patterns are fixed for participants – only Admin can change them. Breakout 2 themes show their briefing note at the top of each group form.">
       <Heading as="h3" size="sm" mb={2}>Breakout 1 – Patterns, cases & root causes</Heading>
       <RememberAccordion id="b1-pat" title={`Recurring patterns (${cfg.b1.patterns.length})`}>
         <ListEditor path="b1.patterns" items={cfg.b1.patterns} label="Pattern" what="pattern" prefix="p" />
@@ -366,16 +357,10 @@ export function ContentPane() {
           </FormControl>
           {set.themes.map((t, ti) => (
             <Box key={t.id} border="1px solid" borderColor="brand.line" borderRadius="12px" p={3} mb={3} bg="white">
-              <Grid templateColumns={{ base: '1fr', md: '1fr 1fr' }} gap={3}>
-                <FormControl>
-                  <FormLabel htmlFor={`th-${si}-${ti}-n`}>Theme name</FormLabel>
-                  <Input id={`th-${si}-${ti}-n`} maxLength={60} value={value(`themeSets.${si}.themes.${ti}.name`)} onChange={change(`themeSets.${si}.themes.${ti}.name`)} />
-                </FormControl>
-                <FormControl>
-                  <FormLabel htmlFor={`th-${si}-${ti}-r`}>Readiness status (R/A/G)</FormLabel>
-                  <RagSelect id={`th-${si}-${ti}-r`} path={`themeSets.${si}.themes.${ti}.rag`} />
-                </FormControl>
-              </Grid>
+              <FormControl>
+                <FormLabel htmlFor={`th-${si}-${ti}-n`}>Theme name</FormLabel>
+                <Input id={`th-${si}-${ti}-n`} maxLength={60} value={value(`themeSets.${si}.themes.${ti}.name`)} onChange={change(`themeSets.${si}.themes.${ti}.name`)} />
+              </FormControl>
               <FormControl>
                 <FormLabel htmlFor={`th-${si}-${ti}-b`}>Briefing note</FormLabel>
                 <Textarea id={`th-${si}-${ti}-b`} rows={2} maxLength={300} value={value(`themeSets.${si}.themes.${ti}.note`)} onChange={change(`themeSets.${si}.themes.${ti}.note`)} />
@@ -384,7 +369,7 @@ export function ContentPane() {
             </Box>
           ))}
           <Flex gap={2} wrap="wrap">
-            <Button onClick={() => { setCfg((c) => c.themeSets[si].themes.push({ id: uid('t'), name: 'New theme', rag: 'A', note: '' })); toast('Theme added'); }}>+ Add theme</Button>
+            <Button onClick={() => { setCfg((c) => c.themeSets[si].themes.push({ id: uid('t'), name: 'New theme', note: '' })); toast('Theme added'); }}>+ Add theme</Button>
             <Button variant="danger" onClick={() => removeAt('themeSets', si, 'theme set')}>Delete theme set</Button>
           </Flex>
         </RememberAccordion>

@@ -9,8 +9,6 @@ export const LOCKOUT_MS = 30000;
 
 export const CATEGORIES = ['Plenary', 'Breakout', 'Stretch Break', 'Case Study', 'Activity', 'Lunch'];
 
-export const RAG = { R: 'Red', A: 'Amber', G: 'Green' };
-
 export const NOTE_TYPES = [
   { id: 'gap', label: 'Gap' },
   { id: 'concern', label: 'Concern' },

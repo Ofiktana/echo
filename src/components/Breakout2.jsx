@@ -3,10 +3,9 @@ import {
   Box, Button, Flex, Grid, Heading, IconButton, Input, Select, Text, Textarea,
 } from '@chakra-ui/react';
 import { LuTrash2 } from 'react-icons/lu';
-import { RAG } from '../data/constants';
 import { useApp } from '../context/AppContext';
-import { blankB2, clone, fmtDate, fmtTs, groupById, joinList, ragSym, sameName, themeSetOf, uid } from '../utils/helpers';
-import { ErrBox, LockedCard, Muted, PageTitle, Panel, PersonSelect, PreviewNote, RagPill, SectionTabs, useErrorScroll } from './ui';
+import { blankB2, clone, fmtDate, fmtTs, groupById, joinList, sameName, themeSetOf, uid } from '../utils/helpers';
+import { ErrBox, LockedCard, Muted, PageTitle, Panel, PersonSelect, PreviewNote, SectionTabs, useErrorScroll } from './ui';
 
 export function B2Post({ post, editable }) {
   const { me, patchUi } = useApp();
@@ -141,13 +140,10 @@ function ThemeForm({ group, theme }) {
   return (
     <Panel as="section" aria-labelledby={`th-${theme.id}`} borderTop="6px solid" borderTopColor="brand.green">
       <Heading as="h2" id={`th-${theme.id}`} size="md" mb={3}>{theme.name}</Heading>
-      <Flex gap={2.5} align="flex-start" bg="#F7F9FB" border="1px solid" borderColor="brand.line" borderRadius="10px" p={3} mb={3.5}>
-        <RagPill rag={theme.rag} />
-        <Box>
-          <Text fontSize="sm" fontWeight="700">2027 readiness register</Text>
-          <Text>{theme.note}</Text>
-        </Box>
-      </Flex>
+      <Box bg="#F7F9FB" border="1px solid" borderColor="brand.line" borderRadius="10px" p={3} mb={3.5}>
+        <Text fontSize="sm" fontWeight="700">2027 readiness register</Text>
+        <Text>{theme.note}</Text>
+      </Box>
       <form onSubmit={submit} noValidate>
         {form.editId ? <PreviewNote>✏️ Editing your post – save to update it.</PreviewNote> : null}
         <Question id={`b2-${theme.id}-q1`} label="1) What undermined delivery in 2026?" placeholder="Short, specific points" value={form.q1} onChange={(v) => setField('q1', v)} />
@@ -286,10 +282,7 @@ function GroupBody({ group, cfg, data }) {
           tabs={set.themes.map((t) => ({
             key: t.id,
             label: t.name,
-            sym: ragSym(t.rag),
-            rag: t.rag,
             count: data.b2.filter((p) => p.groupId === group.id && p.themeId === t.id).length,
-            sr: RAG[t.rag] || '',
             panel: <ThemeForm group={group} theme={t} />,
           }))}
         />

@@ -70,20 +70,20 @@ export function buildDemoData() {
 
   const themeSets = [
     { id: 'ts1', name: 'Wells delivery', themes: [
-      { id: 't1', name: 'Drilling (rig)', rag: 'R', note: 'Rig contract signed but mobilisation date not confirmed; long-lead wellheads still in transit.' },
-      { id: 't2', name: 'Workover / wellwork barge', rag: 'A', note: 'Barge identified; certification and crew readiness to be verified before Q1 campaign.' },
+      { id: 't1', name: 'Drilling (rig)', note: 'Rig contract signed but mobilisation date not confirmed; long-lead wellheads still in transit.' },
+      { id: 't2', name: 'Workover / wellwork barge', note: 'Barge identified; certification and crew readiness to be verified before Q1 campaign.' },
     ] },
     { id: 'ts2', name: 'Integrity & projects', themes: [
-      { id: 't3', name: 'Integrity shutdowns', rag: 'A', note: 'Shutdown windows agreed; material call-off for two platforms still open.' },
-      { id: 't4', name: 'Key projects', rag: 'R', note: 'Two projects lack approved FID packages; engineering resourcing below plan.' },
+      { id: 't3', name: 'Integrity shutdowns', note: 'Shutdown windows agreed; material call-off for two platforms still open.' },
+      { id: 't4', name: 'Key projects', note: 'Two projects lack approved FID packages; engineering resourcing below plan.' },
     ] },
     { id: 'ts3', name: 'Operations', themes: [
-      { id: 't5', name: 'JIV', rag: 'A', note: 'JIV budget alignment pending with partners; cash-call timing risk for H1.' },
-      { id: 't6', name: 'Operations & maintenance', rag: 'G', note: 'PM compliance at 88%; critical spares list refreshed and funded.' },
+      { id: 't5', name: 'JIV', note: 'JIV budget alignment pending with partners; cash-call timing risk for H1.' },
+      { id: 't6', name: 'Operations & maintenance', note: 'PM compliance at 88%; critical spares list refreshed and funded.' },
     ] },
     { id: 'ts4', name: 'Production', themes: [
-      { id: 't7', name: 'Production & quick wins', rag: 'G', note: 'Gas-lift optimisation and choke reviews already adding volumes; keep momentum.' },
-      { id: 't8', name: 'Exploration', rag: 'A', note: 'Prospect maturation on track; seismic reprocessing contract awaiting award.' },
+      { id: 't7', name: 'Production & quick wins', note: 'Gas-lift optimisation and choke reviews already adding volumes; keep momentum.' },
+      { id: 't8', name: 'Exploration', note: 'Prospect maturation on track; seismic reprocessing contract awaiting award.' },
     ] },
   ];
   const groups = [
@@ -200,7 +200,12 @@ export function readStoredDb() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const d = JSON.parse(raw);
-    if (d && d.version === SCHEMA_VERSION && d.config && d.data) return d;
+    if (d && d.version === SCHEMA_VERSION && d.config && d.data) {
+      (d.config.themeSets || []).forEach((set) => {
+        (set.themes || []).forEach((theme) => { delete theme.rag; });
+      });
+      return d;
+    }
   } catch (e) { /* storage blocked or corrupt */ }
   return null;
 }

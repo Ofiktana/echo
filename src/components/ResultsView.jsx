@@ -8,7 +8,7 @@ import { fmtDate, fmtTs, themeSetOf } from '../utils/helpers';
 import { allActions, b1Stats, wordFreq } from '../utils/stats';
 import { B2Post } from './Breakout2';
 import {
-  Bars, DataTable, Donut, KpiGrid, NoteWall, Panel, PlaceholderCard, Postcard, RagPill, SectionTabs, SubNav,
+  Bars, DataTable, Donut, KpiGrid, NoteWall, Panel, PlaceholderCard, Postcard, SectionTabs, SubNav,
 } from './ui';
 
 export function resultsMeta(pathname) {
@@ -287,7 +287,7 @@ function ResultsB2() {
                         const ps = posts.filter((p) => p.groupId === g.id && p.themeId === t.id);
                         return (
                           <Box key={t.id} mt={3}>
-                            <Heading as="h3" size="sm" mb={1}>{t.name} <RagPill rag={t.rag} /></Heading>
+                            <Heading as="h3" size="sm" mb={1}>{t.name}</Heading>
                             {ps.length ? ps.map((p) => <B2Post key={p.id} post={p} />) : <Text color="brand.muted" fontSize="sm">No posts.</Text>}
                           </Box>
                         );
