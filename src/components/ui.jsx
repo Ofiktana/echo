@@ -296,7 +296,7 @@ export function SectionTabs({ id, label, tabs }) {
 
   return (
     <Box>
-      <Flex role="tablist" aria-label={label} gap={1.5} overflowX="auto" borderBottom="2px solid" borderColor="brand.line" mb={4}>
+      <Flex role="tablist" aria-label={label} gap={1.5} overflowX="auto" overflowY="hidden" borderBottom="2px solid" borderColor="brand.line" mb={4}>
         {tabs.map((t, i) => {
           const selected = i === safe;
           return (

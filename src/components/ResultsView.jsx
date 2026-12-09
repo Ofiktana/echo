@@ -118,10 +118,10 @@ function ResultsB1() {
           panel: (
             <Box>
               <KpiGrid items={[{ value: stats.n, label: 'responses' }, { value: cases.length, label: 'cases' }, { value: comments.length, label: 'comments' }]} />
-              <PlaceholderCard lines={[
+              {/* <PlaceholderCard lines={[
                 stats.patternRank[0] ? `Most recurring pattern: "${stats.patternRank[0].label}" (${stats.patternRank[0].v}% yes on average).` : 'No responses yet.',
                 stats.causeRank[0] ? `Most-selected root cause: ${stats.causeRank[0].label} (${stats.causeRank[0].v} selections).` : '',
-              ]} />
+              ]} /> */}
               <Panel mb={4}>
                 <Heading as="h2" size="md" mb={3}>Top recurring patterns (average % Yes across cases)</Heading>
                 <Bars list={stats.patternRank} suffix="%" max={100} multi />
@@ -230,10 +230,10 @@ function ResultsB2() {
           panel: (
             <Box>
               <KpiGrid items={[{ value: posts.length, label: 'posts' }, { value: acts.length, label: 'leadership actions' }, { value: groups.length, label: 'groups' }]} />
-              <PlaceholderCard lines={[
+              {/* <PlaceholderCard lines={[
                 `${posts.length} posts and ${acts.length} leadership actions captured.`,
                 perList[0] ? `Most actions owned by ${perList[0].label} (${perList[0].v}).` : 'No actions yet.',
-              ]} />
+              ]} /> */}
               <Panel>
                 <Heading as="h2" size="md" mb={3}>Actions per owner</Heading>
                 <Bars list={perList} multi />
@@ -337,7 +337,7 @@ function ResultsDay2() {
                 { value: rooms.filter((r) => r.open).length, label: 'open rooms' },
               ]}
               />
-              <Panel mb={4}>
+              {/* <Panel mb={4}>
                 <Heading as="h2" size="md" mb={3}>Notes per room</Heading>
                 <DataTable
                   id="d2sum"
@@ -350,7 +350,7 @@ function ResultsDay2() {
                     { key: 'total', label: 'Total', type: 'num', get: (r) => String(r.total), sort: (r) => r.total },
                   ]}
                 />
-              </Panel>
+              </Panel> */}
               <Panel>
                 <Heading as="h2" size="md" mb={3}>All notes</Heading>
                 <DataTable

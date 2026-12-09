@@ -356,7 +356,7 @@ export function ContentPane() {
             <Input id={`set-${si}-n`} maxLength={60} value={value(`themeSets.${si}.name`)} onChange={change(`themeSets.${si}.name`)} />
           </FormControl>
           {set.themes.map((t, ti) => (
-            <Box key={t.id} border="1px solid" borderColor="brand.line" borderRadius="12px" p={3} mb={3} bg="white">
+            <Box key={t.id} border="1px solid" borderColor="brand.line" borderRadius="12px" p={3} m={3} bg="white">
               <FormControl>
                 <FormLabel htmlFor={`th-${si}-${ti}-n`}>Theme name</FormLabel>
                 <Input id={`th-${si}-${ti}-n`} maxLength={60} value={value(`themeSets.${si}.themes.${ti}.name`)} onChange={change(`themeSets.${si}.themes.${ti}.name`)} />
@@ -365,7 +365,7 @@ export function ContentPane() {
                 <FormLabel htmlFor={`th-${si}-${ti}-b`}>Briefing note</FormLabel>
                 <Textarea id={`th-${si}-${ti}-b`} rows={2} maxLength={300} value={value(`themeSets.${si}.themes.${ti}.note`)} onChange={change(`themeSets.${si}.themes.${ti}.note`)} />
               </FormControl>
-              <Button size="sm" variant="danger" onClick={() => removeAt(`themeSets.${si}.themes`, ti, 'theme')}>Delete theme</Button>
+              <Button size="sm" variant="danger" onClick={() => removeAt(`themeSets.${si}.themes`, ti, 'theme')} mt={3}>Delete theme</Button>
             </Box>
           ))}
           <Flex gap={2} wrap="wrap">
