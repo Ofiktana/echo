@@ -513,7 +513,7 @@ export function RoomsPane() {
             </FormControl>
           </Grid>
           <FormControl>
-            <FormLabel htmlFor={`rm-${i}-s`}>Readiness summary</FormLabel>
+            <FormLabel htmlFor={`rm-${i}-s`} mt={3}>Readiness summary</FormLabel>
             <Textarea id={`rm-${i}-s`} rows={2} maxLength={300} value={value(`rooms.${i}.summary`)} onChange={change(`rooms.${i}.summary`)} />
           </FormControl>
           <SwitchRow id={`rm-${i}-o`} label="Room open for notes" isChecked={!!r.open} onChange={change(`rooms.${i}.open`, { toastRoom: r.name })} />
