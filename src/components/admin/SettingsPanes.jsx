@@ -315,24 +315,24 @@ export function ContentPane() {
         {cfg.b1.cases.map((cs, i) => (
           <RememberAccordion key={cs.id} id={`case-${cs.id}`} title={cs.name || 'Untitled case'}>
             <FormControl>
-              <FormLabel htmlFor={`cs-${i}-n`}>Name</FormLabel>
+              <FormLabel htmlFor={`cs-${i}-n`} mt={3}>Name</FormLabel>
               <Input id={`cs-${i}-n`} maxLength={80} value={value(`b1.cases.${i}.name`)} onChange={change(`b1.cases.${i}.name`)} />
             </FormControl>
             <FormControl>
-              <FormLabel htmlFor={`cs-${i}-s`}>Short summary</FormLabel>
+              <FormLabel htmlFor={`cs-${i}-s`} mt={3}>Short summary</FormLabel>
               <Textarea id={`cs-${i}-s`} rows={2} maxLength={300} value={value(`b1.cases.${i}.summary`)} onChange={change(`b1.cases.${i}.summary`)} />
             </FormControl>
             <Grid templateColumns={{ base: '1fr', md: '1fr 1fr' }} gap={3}>
               <FormControl>
-                <FormLabel htmlFor={`cs-${i}-c`}>Committed</FormLabel>
+                <FormLabel htmlFor={`cs-${i}-c`} mt={3}>Committed</FormLabel>
                 <Input id={`cs-${i}-c`} maxLength={80} value={value(`b1.cases.${i}.committed`)} onChange={change(`b1.cases.${i}.committed`)} />
               </FormControl>
               <FormControl>
-                <FormLabel htmlFor={`cs-${i}-st`}>Current status</FormLabel>
+                <FormLabel htmlFor={`cs-${i}-st`} mt={3}>Current status</FormLabel>
                 <Input id={`cs-${i}-st`} maxLength={80} value={value(`b1.cases.${i}.status`)} onChange={change(`b1.cases.${i}.status`)} />
               </FormControl>
             </Grid>
-            <Button variant="danger" onClick={() => removeAt('b1.cases', i, 'case study')}>Delete case</Button>
+            <Button variant="danger" mt={3} onClick={() => removeAt('b1.cases', i, 'case study')}>Delete case</Button>
           </RememberAccordion>
         ))}
         <Button onClick={() => {
