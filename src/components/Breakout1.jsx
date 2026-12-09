@@ -235,7 +235,7 @@ export default function Breakout1() {
               </Panel>
               <Panel as="section">
                 <Text as="label" htmlFor="b1-comment" display="block" fontWeight="600" mb={1.5}>
-                  C. Specific causes, evidence or a pattern not on the list <Text as="span" color="brand.muted" fontWeight="500">(optional)</Text>
+                  C. Specific causes, evidence or a pattern not on the list <Text as="span" color="brand.muted" fontWeight="500"></Text>
                 </Text>
                 <Textarea
                   id="b1-comment"
