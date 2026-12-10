@@ -166,7 +166,7 @@ export default function Entry() {
                 <Box w="6px" h="1.05em" borderRadius="full" bg="brand.orange" />
                 Echo
               </Heading>
-              <Text color="brand.muted" mb={4}>Leadership Offsite · 2027 Delivery Readiness</Text>
+              <Text color="brand.muted" mb={4}>...your workshop companion</Text>
               <form onSubmit={submitParticipant} noValidate>
                 <FormControl mb={3}>
                   <FormLabel htmlFor="entry-name">Your display name</FormLabel>

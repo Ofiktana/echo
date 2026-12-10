@@ -106,7 +106,7 @@ export default function Breakout1() {
           <Text fontSize="5xl" aria-hidden="true">🙏</Text>
           <Heading as="h2" size="lg" mb={2}>Thank you, {me}!</Heading>
           <Text mb={4}>Your answers for all {cases.length} cases have been submitted.</Text>
-          <Button variant="primary" onClick={() => updateUser((u) => { u.b1Thanks = false; u.b1 = { step: 0, answers: {} }; })}>Submit another response</Button>
+          {/* <Button variant="primary" onClick={() => updateUser((u) => { u.b1Thanks = false; u.b1 = { step: 0, answers: {} }; })}>Submit another response</Button> */}
         </Panel>
       ) : null}
       {!user.b1Thanks && !cases.length ? <Panel>No case studies configured yet.</Panel> : null}
